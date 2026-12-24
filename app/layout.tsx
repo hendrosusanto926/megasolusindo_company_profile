@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: '%s | MEGASOLUSINDO'
   },
   description:
-    'Website corporate premium PT. Mitra Sukses Gemilang Solusi Indonesia (MEGASOLUSINDO) untuk layanan konstruksi bangunan, fiber optic, infrastruktur telekomunikasi, dan pengadaan perangkat IT.',
+    'Website PT. Mitra Sukses Gemilang Solusi Indonesia (MEGASOLUSINDO) untuk layanan konstruksi bangunan, fiber optic, infrastruktur telekomunikasi, dan pengadaan perangkat IT.',
   keywords: [
     'Konstruksi Bangunan',
     'Jasa Konstruksi Fiber Optic',

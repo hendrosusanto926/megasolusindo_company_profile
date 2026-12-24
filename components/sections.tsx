@@ -31,7 +31,7 @@ export function AboutSection() {
           <SectionHeading
             eyebrow="01 / ABOUT THE COMPANY"
             title="Connecting Infrastructure. Empowering Progress."
-            description="Profil perusahaan ini disajikan dalam format digital yang lebih jelas, premium, dan mudah dipindai."
+            description="Konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT menjadi fokus utama layanan MEGASOLUSINDO."
             className="max-w-4xl"
           />
         </Reveal>
