@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Mail, MapPin, MessageCircle } from 'lucide-react';
+import Image from 'next/image';
 
 import { containerClass } from '@/components/styles';
 import { site } from '@/data/site';
@@ -23,10 +24,15 @@ export function SiteFooter() {
       <div className={containerClass + ' relative'}>
         <div className="grid gap-12 py-16 lg:grid-cols-[1.2fr_0.7fr_0.7fr_0.9fr] lg:py-20">
           <div className="space-y-6">
-            <Link href="#beranda" className="group inline-flex flex-col leading-none text-paper" aria-label="MEGASOLUSINDO beranda">
-              <span className="text-[0.58rem] uppercase tracking-[0.36em] text-paper/55">PT.</span>
-              <span className="font-display text-sm font-semibold uppercase tracking-[0.24em] transition group-hover:text-mint sm:text-[0.95rem]">
-                MEGASOLUSINDO
+            <Link href="#beranda" className="group inline-flex items-center gap-3 leading-none text-paper" aria-label="MEGASOLUSINDO beranda">
+              <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[1rem] bg-white shadow-[0_10px_24px_rgba(0,0,0,0.16)]" aria-hidden="true">
+                <Image src={site.brandSymbolLogo} alt="" fill sizes="48px" className="object-contain p-1" />
+              </span>
+              <span className="flex min-w-0 flex-col text-current">
+                <span className="text-[0.58rem] uppercase tracking-[0.36em] text-paper/55">PT.</span>
+                <span className="font-display text-sm font-semibold uppercase tracking-[0.24em] transition group-hover:text-mint sm:text-[0.95rem]">
+                  MEGASOLUSINDO
+                </span>
               </span>
             </Link>
             <p className="max-w-md text-sm leading-7 text-paper/72">{site.shortDescription}</p>

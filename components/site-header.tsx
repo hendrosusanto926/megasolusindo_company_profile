@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
@@ -10,17 +11,22 @@ import { cn } from '@/lib/utils';
 import { site } from '@/data/site';
 
 function BrandLockup({ className = '', compact = false, onClick }: { className?: string; compact?: boolean; onClick?: () => void }) {
+  const logoSizeClass = compact ? 'h-10 w-10' : 'h-12 w-12 sm:h-14 sm:w-14';
+  const textSizeClass = compact ? 'text-[1.02rem] sm:text-[1.08rem]' : 'text-[1.28rem] sm:text-[1.46rem] lg:text-[1.58rem]';
+
   return (
-    <Link href="#beranda" className={cn('group inline-flex items-center gap-2 leading-none text-current', className)} aria-label="MEGASOLUSINDO beranda" onClick={onClick}>
-      <span className={cn('relative flex shrink-0 items-center justify-center rounded-[1rem] border border-white/10 bg-white/5 shadow-[0_10px_24px_rgba(0,0,0,0.16)]', compact ? 'h-11 w-11' : 'h-14 w-14')} aria-hidden="true">
-        <svg viewBox="0 0 48 48" className={cn('text-current', compact ? 'h-8 w-8' : 'h-9 w-9')} fill="none">
-          <path d="M 8 36 V 12" stroke="#172B4D" strokeWidth="4.2" strokeLinecap="square" />
-          <path d="M 14 34 V 16 L 24 8 L 24 16 L 34 8 V 34" stroke="#F28C28" strokeWidth="4.2" strokeLinecap="square" strokeLinejoin="miter" />
-          <path d="M 14 24 L 24 32 L 34 24" stroke="#172B4D" strokeWidth="4.2" strokeLinecap="square" strokeLinejoin="miter" />
-        </svg>
+    <Link href="#beranda" className={cn('group inline-flex items-center gap-3 leading-none text-current', className)} aria-label="MEGASOLUSINDO beranda" onClick={onClick}>
+      <span
+        className={cn(
+          'relative shrink-0 overflow-hidden rounded-[1rem] border border-white/10 bg-white shadow-[0_10px_24px_rgba(0,0,0,0.16)]',
+          logoSizeClass
+        )}
+        aria-hidden="true"
+      >
+        <Image src={site.brandSymbolLogo} alt="" fill sizes={compact ? '40px' : '56px'} className="object-contain p-1" priority />
       </span>
-      <span className="flex min-w-0 flex-col text-current">
-        <span className={cn('font-display font-semibold uppercase tracking-[0.18em] text-paper transition group-hover:text-mint', compact ? 'text-[1.1rem] sm:text-[1.15rem]' : 'text-[1.18rem] sm:text-[1.28rem]')}>MEGASOLUSINDO</span>
+      <span className={cn('min-w-0 whitespace-nowrap font-display font-semibold uppercase tracking-[0.14em] text-paper transition group-hover:text-mint', textSizeClass)}>
+        MEGASOLUSINDO
       </span>
     </Link>
   );

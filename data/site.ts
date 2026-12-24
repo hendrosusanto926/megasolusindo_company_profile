@@ -1,5 +1,7 @@
 import type { StaticImageData } from 'next/image';
 
+import brandPrimaryLogo from '../brand/logo-primary.jpeg';
+import brandSymbolLogo from '../brand/logo-symbol.jpeg';
 import biLogo from '../client logo/BI.png';
 import ccciLogo from '../client logo/ccsi.jpg';
 import bukitAsamLogo from '../client logo/bukit asam.png';
@@ -125,6 +127,8 @@ const lintasartaGallery = [
 export const site = {
   name: 'PT. Mitra Sukses Gemilang Solusi Indonesia',
   brand: 'MEGASOLUSINDO',
+  brandPrimaryLogo,
+  brandSymbolLogo,
   tagline: 'Mitra Strategis Konstruksi Bangunan Gedung & Infrastruktur Digital Terpercaya',
   shortDescription:
     'Perusahaan jasa konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT di Bandar Lampung yang berfokus pada survei, perencanaan, implementasi, instalasi, dan commissioning.',
