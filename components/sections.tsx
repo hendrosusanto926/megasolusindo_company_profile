@@ -27,6 +27,7 @@ export function AboutSection() {
             title="Connecting Infrastructure. Empowering Progress."
             description="Konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT menjadi fokus utama layanan MEGASOLUSINDO."
             className="max-w-4xl"
+            eyebrowClassName="text-sm tracking-[0.4em] sm:text-base lg:text-lg"
           />
         </Reveal>
 
