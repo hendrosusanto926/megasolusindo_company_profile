@@ -126,7 +126,7 @@ export const site = {
     }
   ],
   vision:
-    'Menjadi mitra yang handal, profesional dan terpercaya dalam pekerjaan konstruksi bangunan, telekomunikasi, dan pengadaan infrastruktur dengan senantiasa mengedepankan kualitas serta teknologi terkini.',
+    'Menjadi mitra yang handal, profesional, dan terpercaya dalam konstruksi bangunan, telekomunikasi, serta pengadaan infrastruktur.',
   missions: [
     'Menghasilkan pekerjaan dan produk yang berkualitas.',
     'Mengembangkan inovasi teknologi di bidang konstruksi dan jaringan.',

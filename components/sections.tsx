@@ -227,8 +227,8 @@ export function VisionMissionSection() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(143,224,188,0.12),transparent_22%),radial-gradient(circle_at_82%_0%,rgba(45,121,86,0.18),transparent_20%),radial-gradient(circle_at_50%_100%,rgba(255,255,255,0.06),transparent_20%)]" />
       <div className="absolute inset-0 bg-hero-grid bg-[length:72px_72px] opacity-[0.12]" />
 
-      <div className={cn(containerClass, 'relative grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-start')}>
-        <Reveal>
+      <div className={cn(containerClass, 'relative grid gap-10 lg:grid-cols-[0.96fr_1.04fr] lg:items-start')}>
+        <Reveal className="space-y-6">
           <SectionHeading
             eyebrow="04 / OUR DIRECTION"
             title="Vision & Mission"
@@ -237,15 +237,17 @@ export function VisionMissionSection() {
             inverse
           />
 
-          <div className={cn(darkPanelClass, 'mt-10 p-7 sm:p-8')}>
+          <div className={cn(darkPanelClass, 'p-7 sm:p-8 lg:p-10')}>
             <p className="text-xs font-semibold uppercase tracking-[0.34em] text-mint/72">Vision</p>
-            <p className="mt-5 font-display text-3xl leading-[1.25] text-paper sm:text-4xl lg:text-[3.35rem]">{site.vision}</p>
+            <p className="mt-5 max-w-2xl font-display text-[clamp(2rem,2.8vw,3.4rem)] leading-[1.14] text-paper">{site.vision}</p>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-paper/72">Berfokus pada kualitas, ketepatan, dan teknologi terkini.</p>
           </div>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-6 sm:p-8">
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-6 sm:p-8 lg:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.34em] text-paper/60">Mission</p>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-paper/70">Tiga misi utama yang menjadi pedoman pelaksanaan kerja perusahaan.</p>
 
             <div className="mt-6 space-y-4">
               {site.missions.map((mission, index) => (
@@ -254,8 +256,7 @@ export function VisionMissionSection() {
                     {String(index + 1).padStart(2, '0')}
                   </div>
                   <div>
-                    <h3 className="font-display text-xl text-paper sm:text-2xl">{mission}</h3>
-                    <p className="mt-2 text-sm leading-7 text-paper/70">Misi perusahaan untuk mendukung layanan konstruksi bangunan, telekomunikasi, dan pengadaan.</p>
+                    <h3 className="font-display text-lg leading-tight text-paper sm:text-xl">{mission}</h3>
                   </div>
                 </div>
               ))}
