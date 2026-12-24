@@ -42,19 +42,13 @@ export const metadata: Metadata = {
       'Solusi konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT terintegrasi untuk kebutuhan proyek dan kemitraan bisnis.',
     type: 'website',
     locale: 'id_ID',
-    siteName: 'MEGASOLUSINDO',
-    images: ['/opengraph-image']
+    siteName: 'MEGASOLUSINDO'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'MEGASOLUSINDO | Konstruksi Bangunan, Telekomunikasi, dan Infrastruktur',
     description:
-      'Solusi konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT terintegrasi untuk kebutuhan proyek dan kemitraan bisnis.',
-    images: ['/opengraph-image']
-  },
-  icons: {
-    icon: '/icon',
-    apple: '/icon'
+      'Solusi konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT terintegrasi untuk kebutuhan proyek dan kemitraan bisnis.'
   }
 };
 

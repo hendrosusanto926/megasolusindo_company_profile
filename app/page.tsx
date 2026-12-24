@@ -1,9 +1,6 @@
 import {
   AboutSection,
-  CompanyInfoSection,
-  ContactSection,
   HeroSection,
-  LeadershipSection,
   ProjectPortfolioSection,
   ServicesSection,
   VisionMissionSection,
@@ -23,9 +20,6 @@ export default function HomePage() {
         <WhyChooseUsSection />
         <VisionMissionSection />
         <ProjectPortfolioSection />
-        <LeadershipSection />
-        <CompanyInfoSection />
-        <ContactSection />
       </main>
       <SiteFooter />
     </>

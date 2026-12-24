@@ -1,30 +1,35 @@
 import Link from 'next/link';
+import { Mail, MapPin, Phone } from 'lucide-react';
 
-import { Logo } from '@/components/logo';
 import { containerClass } from '@/components/styles';
 import { site } from '@/data/site';
 
 export function SiteFooter() {
   const footerPrimaryClass =
-    'inline-flex items-center justify-center gap-2 rounded-full bg-mint px-5 py-3 text-sm font-semibold text-ink transition hover:bg-paper';
+    'inline-flex items-center justify-center gap-2 rounded-full bg-mint px-5 py-3 text-sm font-semibold text-paper transition hover:bg-corporate';
 
   const footerSecondaryClass =
-    'inline-flex items-center justify-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-5 py-3 text-sm font-semibold text-paper transition hover:border-mint/35 hover:bg-white/[0.10]';
+    'inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold text-paper transition hover:border-mint/35 hover:bg-white/15';
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-ink text-paper">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(143,224,188,0.10),transparent_26%),radial-gradient(circle_at_bottom_right,rgba(45,121,86,0.16),transparent_22%)]" />
+    <footer id="kontak" className="relative overflow-hidden border-t border-white/10 bg-ink text-paper">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(242,140,40,0.10),transparent_26%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.08),transparent_22%)]" />
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-mint/40 to-transparent" />
 
       <div className={containerClass + ' relative'}>
         <div className="grid gap-12 py-16 lg:grid-cols-[1.2fr_0.7fr_0.7fr_0.9fr] lg:py-20">
           <div className="space-y-6">
-            <Logo className="text-paper" />
+            <Link href="#beranda" className="group inline-flex flex-col leading-none text-paper" aria-label="MEGASOLUSINDO beranda">
+              <span className="text-[0.58rem] uppercase tracking-[0.36em] text-paper/55">PT.</span>
+              <span className="font-display text-sm font-semibold uppercase tracking-[0.24em] transition group-hover:text-mint sm:text-[0.95rem]">
+                MEGASOLUSINDO
+              </span>
+            </Link>
             <p className="max-w-md text-sm leading-7 text-paper/72">{site.shortDescription}</p>
             <div className="flex flex-wrap gap-3">
-              <Link href="#kontak" className={footerPrimaryClass}>
-                Hubungi Kami
-              </Link>
+              <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} className={footerPrimaryClass}>
+                Telepon Sekarang
+              </a>
               <a href={`mailto:${site.email}`} className={footerSecondaryClass}>
                 Email Langsung
               </a>
@@ -36,7 +41,7 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-3 text-sm text-paper/78">
               {site.navigation.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="transition hover:text-white">
+                  <Link href={item.href} className="transition hover:text-mint">
                     {item.label}
                   </Link>
                 </li>
@@ -58,18 +63,26 @@ export function SiteFooter() {
 
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.34em] text-paper/58">Kontak</p>
-            <ul className="mt-5 space-y-3 text-sm text-paper/78">
-              <li>
-                <a href={`mailto:${site.email}`} className="transition hover:text-white">
+            <ul className="mt-5 space-y-4 text-sm text-paper/78">
+              <li className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                <a href={`mailto:${site.email}`} className="transition hover:text-mint">
                   {site.email}
                 </a>
               </li>
-              <li>
-                <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} className="transition hover:text-white">
+              <li className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} className="transition hover:text-mint">
                   {site.phone}
                 </a>
               </li>
-              <li>{site.city}</li>
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                <div>
+                  <span className="block text-paper/92">{site.addresses[0].label}</span>
+                  <span className="block leading-6 text-paper/50">{site.addresses[0].value}</span>
+                </div>
+              </li>
             </ul>
           </div>
         </div>
@@ -78,13 +91,6 @@ export function SiteFooter() {
           <p>© {new Date().getFullYear()} MEGASOLUSINDO. Seluruh hak cipta dilindungi.</p>
           <p>PT. Mitra Sukses Gemilang Solusi Indonesia</p>
         </div>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-0 hidden select-none pb-2 pr-6 text-[clamp(4rem,12vw,9rem)] font-display font-semibold uppercase tracking-[0.18em] text-white/[0.04] lg:block"
-      >
-        MEGA
       </div>
     </footer>
   );

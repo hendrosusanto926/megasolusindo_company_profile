@@ -12,11 +12,11 @@ export function OrganizationDiagram() {
   const selectedGroup = site.organizationGroups[selectedGroupIndex];
 
   return (
-    <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_24px_70px_rgba(8,19,15,0.08)] sm:p-8">
+    <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_24px_70px_rgba(23,43,77,0.08)] sm:p-8">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-forest/65">Interactive structure</p>
-          <h3 className="mt-3 font-display text-3xl text-charcoal sm:text-4xl">Organizational Diagram</h3>
+          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-mint">Interactive structure</p>
+          <h3 className="mt-3 font-display text-3xl text-ink sm:text-4xl">Organizational Diagram</h3>
         </div>
         <p className="max-w-2xl text-sm leading-7 text-muted">
           Struktur organisasi perusahaan.
@@ -34,7 +34,7 @@ export function OrganizationDiagram() {
               onClick={() => setSelectedGroupIndex(index)}
               className={cn(
                 'rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] transition',
-                active ? 'bg-forest text-paper shadow-[0_10px_30px_rgba(23,63,46,0.18)]' : 'border border-line bg-surface text-charcoal hover:border-forest/20 hover:bg-white'
+                active ? 'bg-ink text-paper shadow-[0_10px_30px_rgba(23,43,77,0.18)]' : 'border border-line bg-surface text-ink hover:border-mint/20 hover:bg-white'
               )}
               aria-pressed={active}
             >
@@ -46,9 +46,9 @@ export function OrganizationDiagram() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="relative overflow-hidden rounded-[1.75rem] bg-ink p-6 text-paper">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(143,224,188,0.14),transparent_26%),linear-gradient(180deg,rgba(255,255,255,0.03),transparent)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(242,140,40,0.18),transparent_26%),linear-gradient(180deg,rgba(255,255,255,0.03),transparent)]" />
           <div className="relative">
-            <p className="text-xs font-semibold uppercase tracking-[0.34em] text-mint/74">Pusat Kendali</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.34em] text-mint">Pusat Kendali</p>
             <h4 className="mt-4 font-display text-4xl leading-none">Direktur</h4>
             <p className="mt-4 max-w-md text-sm leading-7 text-paper/72">
               Jabatan puncak pada struktur organisasi perusahaan, diikuti kelompok manajemen, pelaksana lapangan, engineering, dan quality support.
@@ -64,9 +64,9 @@ export function OrganizationDiagram() {
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-surface p-6">
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-forest/20 to-transparent" />
-          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-forest/65">{selectedGroup.title}</p>
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-white p-6 shadow-[0_24px_70px_rgba(23,43,77,0.08)]">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-mint/30 to-transparent" />
+          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-mint">{selectedGroup.title}</p>
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -78,18 +78,18 @@ export function OrganizationDiagram() {
               className="mt-5 grid gap-3 sm:grid-cols-2"
             >
               {selectedGroup.roles.map((role, index) => (
-                <div key={role} className="rounded-[1.35rem] border border-white/80 bg-white p-4 shadow-[0_10px_28px_rgba(8,19,15,0.06)]">
+                <div key={role} className="rounded-[1.35rem] border border-line bg-surface p-4 shadow-[0_10px_28px_rgba(23,43,77,0.05)]">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-forest/58">Node {String(index + 1).padStart(2, '0')}</p>
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-mint">Node {String(index + 1).padStart(2, '0')}</p>
                     <span className="h-2 w-2 rounded-full bg-mint" />
                   </div>
-                  <p className="mt-3 font-display text-2xl text-charcoal">{role}</p>
+                  <p className="mt-3 font-display text-2xl text-ink">{role}</p>
                 </div>
               ))}
             </motion.div>
           </AnimatePresence>
 
-          <div className="mt-6 rounded-[1.35rem] border border-white/80 bg-white p-5">
+          <div className="mt-6 rounded-[1.35rem] border border-line bg-surface p-5">
             <p className="text-sm leading-7 text-muted">
               Diagram ini menampilkan kelompok kerja utama di MEGASOLUSINDO.
             </p>

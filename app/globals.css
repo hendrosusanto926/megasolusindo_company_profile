@@ -4,6 +4,18 @@
 
 :root {
   color-scheme: light;
+  --color-ink: 23 43 77;
+  --color-deep: 36 59 90;
+  --color-forest: 23 43 77;
+  --color-emerald: 36 59 90;
+  --color-corporate: 217 119 6;
+  --color-mint: 242 140 40;
+  --color-paper: 255 255 255;
+  --color-charcoal: 31 41 55;
+  --color-line: 229 231 235;
+  --color-fog: 229 231 235;
+  --color-muted: 100 116 139;
+  --color-surface: 243 245 247;
 }
 
 html {
@@ -12,9 +24,9 @@ html {
 
 body {
   background:
-    radial-gradient(circle at top left, rgba(143, 224, 188, 0.16), transparent 24%),
-    radial-gradient(circle at top right, rgba(45, 121, 86, 0.1), transparent 22%),
-    linear-gradient(180deg, #f4f7f4 0%, #edf2ee 100%);
+    radial-gradient(circle at top left, rgb(var(--color-ink) / 0.06), transparent 24%),
+    radial-gradient(circle at top right, rgb(var(--color-mint) / 0.08), transparent 22%),
+    linear-gradient(180deg, #ffffff 0%, #f3f5f7 100%);
   min-height: 100vh;
 }
 
@@ -30,8 +42,8 @@ select {
 }
 
 ::selection {
-  background: rgba(143, 224, 188, 0.36);
-  color: #08130f;
+  background: rgb(var(--color-mint) / 0.28);
+  color: rgb(var(--color-ink));
 }
 
 @layer base {

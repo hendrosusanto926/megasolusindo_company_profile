@@ -1,3 +1,14 @@
+import type { StaticImageData } from 'next/image';
+
+import biLogo from '../client logo/BI.png';
+import ccciLogo from '../client logo/ccsi.jpg';
+import bukitAsamLogo from '../client logo/bukit asam.png';
+import fiberhomeLogo from '../client logo/fiberhome.jpg';
+import hutamaKaryaLogo from '../client logo/Hutama Karya.png';
+import iteraLogo from '../client logo/itera.png';
+import lintasartaLogo from '../client logo/lintasarta.png';
+import plnLogo from '../client logo/pln.png';
+
 export type Service = {
   number: string;
   label: string;
@@ -18,6 +29,18 @@ export type Project = {
   location: string;
   image: string;
   alt: string;
+  gallery?: readonly string[];
+};
+
+export type Client = {
+  index: number;
+  name: string;
+  fullName: string;
+  location: string;
+  logo: StaticImageData;
+  alt: string;
+  summary: string;
+  gallery: readonly string[];
 };
 
 export type LeadershipMember = {
@@ -31,24 +54,89 @@ export type OrganizationGroup = {
   roles: string[];
 };
 
+const networkGallery = [
+  'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1517363898874-73752b7f1b94?auto=format&fit=crop&w=1800&q=80'
+] as const;
+
+const powerGallery = [
+  'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80'
+] as const;
+
+const procurementGallery = [
+  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80'
+] as const;
+
+const digitalGallery = [
+  'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80'
+] as const;
+
+const planningGallery = [
+  'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80'
+] as const;
+
+const securityGallery = [
+  'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80'
+] as const;
+
+const plnGallery = [
+  'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80'
+] as const;
+
+const bankIndonesiaGallery = [
+  'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1517363898874-73752b7f1b94?auto=format&fit=crop&w=1800&q=80'
+] as const;
+
+const bukitAsamGallery = [
+  'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1800&q=80'
+] as const;
+
+const lintasartaGallery = [
+  'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1517363898874-73752b7f1b94?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
+  'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80'
+] as const;
+
 export const site = {
   name: 'PT. Mitra Sukses Gemilang Solusi Indonesia',
   brand: 'MEGASOLUSINDO',
-  tagline: 'ENGINEERING, CONSTRUCTION & INFRASTRUCTURE SOLUTIONS',
+  tagline: 'ENGINEERING, CONSTRUCTION, INFRASTRUCTURE SOLUTIONS & MAINTENANCE',
   shortDescription:
     'Perusahaan jasa konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT di Bandar Lampung yang berfokus pada survei, perencanaan, implementasi, instalasi, dan commissioning.',
-  email: 'megasolusindo.int@gmail.com',
+  email: 'admin@megasolusindo.co.id',
   phone: '(0721) 5611 392',
-  city: 'Bandar Lampung, Indonesia',
   established: '5 Juli 2017',
-  headquarters: 'Bandar Lampung, Indonesia',
   navigation: [
     { label: 'Beranda', href: '#beranda' },
     { label: 'Tentang Kami', href: '#tentang-kami' },
     { label: 'Layanan', href: '#layanan' },
-    { label: 'Proyek', href: '#proyek' },
-    { label: 'Perusahaan', href: '#perusahaan' },
-    { label: 'Kontak', href: '#kontak' }
+    { label: 'Portfolio', href: '#portfolio' },
+    { label: 'Kontak', href: '#kontak' },
   ],
   aboutParagraphs: [
     'PT. Mitra Sukses Gemilang Solusi Indonesia (MEGASOLUSINDO) adalah perusahaan swasta yang bergerak di bidang jasa konstruksi bangunan dan infrastruktur telekomunikasi, serta berdiri pada 5 Juli 2017 di Bandar Lampung.',
@@ -126,11 +214,11 @@ export const site = {
     }
   ],
   vision:
-    'Menjadi mitra yang handal, profesional, dan terpercaya dalam konstruksi bangunan, telekomunikasi, serta pengadaan infrastruktur.',
+    'Menjadi mitra terpercaya dalam konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT dengan mutu kerja yang profesional, tepat waktu, dan berkelanjutan.',
   missions: [
-    'Menghasilkan pekerjaan dan produk yang berkualitas.',
-    'Mengembangkan inovasi teknologi di bidang konstruksi dan jaringan.',
-    'Meningkatkan kemampuan SDM secara berkesinambungan.'
+    'Menghasilkan pekerjaan yang berkualitas, profesional, dan sesuai spesifikasi serta tenggat yang disepakati.',
+    'Menjalankan survei, perencanaan, implementasi, instalasi, dan commissioning secara terstruktur dan terukur.',
+    'Mengembangkan kompetensi sumber daya manusia serta penerapan teknologi yang relevan untuk menjaga mutu layanan.'
   ],
   leadership: [
     {
@@ -175,16 +263,10 @@ export const site = {
   },
   addresses: [
     {
-      label: 'Alamat kantor',
+      label: 'Lokasi kantor',
       value: 'Komplek Ruko Alzaitun No. 2, Kecamatan Tanjung Seneng, Kota Bandar Lampung'
-    },
-    {
-      label: 'Alamat administrasi',
-      value: 'Jl. Nusantara VIII No. 3, Labuhan Ratu, Bandar Lampung 35142'
     }
   ],
-  contactLead:
-    'Memiliki kebutuhan proyek konstruksi bangunan, jaringan telekomunikasi, atau pengadaan infrastruktur IT? Mari diskusikan bagaimana MEGASOLUSINDO dapat menjadi mitra Anda.',
   projects: [
     {
       index: 1,
@@ -194,7 +276,8 @@ export const site = {
       period: 'FEB-APR 2021',
       location: 'Semarang-Jawa Tengah',
       image: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi pekerjaan jaringan telekomunikasi dan koordinasi proyek'
+      alt: 'Ilustrasi pekerjaan jaringan telekomunikasi dan koordinasi proyek',
+      gallery: networkGallery
     },
     {
       index: 2,
@@ -204,7 +287,8 @@ export const site = {
       period: 'Periode 17 April s/d 23 April 2021',
       location: 'Jalan Tol Bakauheni-Terbanggi Besar, Provinsi Lampung',
       image: 'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi pekerjaan infrastruktur kelistrikan pada area rest area'
+      alt: 'Ilustrasi pekerjaan infrastruktur kelistrikan pada area rest area',
+      gallery: powerGallery
     },
     {
       index: 3,
@@ -214,7 +298,8 @@ export const site = {
       period: '3 Desember s/d 9 Desember 2019',
       location: 'Institut Teknologi Itera',
       image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi pengadaan perangkat teknis dan koordinasi kerja'
+      alt: 'Ilustrasi pengadaan perangkat teknis dan koordinasi kerja',
+      gallery: procurementGallery
     },
     {
       index: 4,
@@ -224,7 +309,8 @@ export const site = {
       period: '23 Juli - 27 September 2022',
       location: 'PULAU TEGAL, DESA GEBANG KECAMATAN TELUK PANDAN KABUPATEN PESAWARAN PROVINSI LAMPUNG',
       image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi jaringan digital dan infrastruktur telekomunikasi'
+      alt: 'Ilustrasi jaringan digital dan infrastruktur telekomunikasi',
+      gallery: digitalGallery
     },
     {
       index: 5,
@@ -234,7 +320,8 @@ export const site = {
       period: 'Periode 25 Januari 2023 s.d 9 Februari 2023',
       location: 'PT. Bukit Asam, Pelabuhan Tarahan',
       image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi instalasi jaringan LAN dan sistem CCTV'
+      alt: 'Ilustrasi instalasi jaringan LAN dan sistem CCTV',
+      gallery: securityGallery
     },
     {
       index: 6,
@@ -245,7 +332,8 @@ export const site = {
       period: 'Periode 7 januari 2022 sampai dengan 7 Maret 2022',
       location: 'Lampung City Mall Bandar lampung',
       image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi jaringan kabel feeder pada area super block dan pusat perbelanjaan'
+      alt: 'Ilustrasi jaringan kabel feeder pada area super block dan pusat perbelanjaan',
+      gallery: networkGallery
     },
     {
       index: 7,
@@ -255,7 +343,8 @@ export const site = {
       period: 'Periode 7 Februari 2021 s.d 10 Juli 2022',
       location: 'Propinsi Lampung',
       image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi tim perencanaan dan pengelolaan proyek jaringan'
+      alt: 'Ilustrasi tim perencanaan dan pengelolaan proyek jaringan',
+      gallery: planningGallery
     },
     {
       index: 8,
@@ -265,7 +354,8 @@ export const site = {
       period: 'Periode Oktober 2021 s.d 7 Juni 2022',
       location: 'Semarang - Jawa Tengah',
       image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi perangkat dan infrastruktur jaringan FTTH'
+      alt: 'Ilustrasi perangkat dan infrastruktur jaringan FTTH',
+      gallery: networkGallery
     },
     {
       index: 9,
@@ -275,7 +365,8 @@ export const site = {
       period: 'Periode 4 Mei 2022 s.d 10 Oktober 2022',
       location: 'Bengkulu',
       image: 'https://images.unsplash.com/photo-1517363898874-73752b7f1b94?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi pembangunan jaringan fiber optic dan perangkat telekomunikasi'
+      alt: 'Ilustrasi pembangunan jaringan fiber optic dan perangkat telekomunikasi',
+      gallery: digitalGallery
     },
     {
       index: 10,
@@ -285,7 +376,8 @@ export const site = {
       period: '3 Februari 2020 s.d 7 Januari 2021',
       location: 'Witel Lampung',
       image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi ruang kerja profesional dan koordinasi migrasi jaringan'
+      alt: 'Ilustrasi ruang kerja profesional dan koordinasi migrasi jaringan',
+      gallery: planningGallery
     },
     {
       index: 11,
@@ -295,9 +387,93 @@ export const site = {
       period: 'Februari 2023',
       location: 'PT.Bukit Asam, Tarahan',
       image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi sistem access control door dengan teknologi keamanan pintu'
+      alt: 'Ilustrasi sistem access control door dengan teknologi keamanan pintu',
+      gallery: securityGallery
     }
-  ] satisfies readonly Project[]
+  ] satisfies readonly Project[],
+  clients: [
+    {
+      index: 1,
+      name: 'PLN',
+      fullName: 'PT PLN (Persero)',
+      location: 'Palembang, Sumatera Selatan',
+      logo: plnLogo,
+      alt: 'Logo PLN',
+      summary: 'Dokumentasi pekerjaan infrastruktur kelistrikan dan instalasi lapangan.',
+      gallery: plnGallery
+    },
+    {
+      index: 2,
+      name: 'Bank Indonesia',
+      fullName: 'Bank Indonesia',
+      location: 'Jakarta Pusat, DKI Jakarta',
+      logo: biLogo,
+      alt: 'Logo Bank Indonesia',
+      summary: 'Dokumentasi pekerjaan dan implementasi infrastruktur untuk kebutuhan operasional.',
+      gallery: bankIndonesiaGallery
+    },
+    {
+      index: 3,
+      name: 'Bukit Asam',
+      fullName: 'PT Bukit Asam Tbk',
+      location: 'Tanjung Enim, Sumatera Selatan',
+      logo: bukitAsamLogo,
+      alt: 'Logo Bukit Asam',
+      summary: 'Dokumentasi pekerjaan jaringan, instalasi, dan pengadaan lapangan.',
+      gallery: bukitAsamGallery
+    },
+    {
+      index: 4,
+      name: 'Lintasarta',
+      fullName: 'PT Aplikanusa Lintasarta',
+      location: 'Jakarta Pusat, DKI Jakarta',
+      logo: lintasartaLogo,
+      alt: 'Logo Lintasarta',
+      summary: 'Dokumentasi solusi jaringan dan infrastruktur digital.',
+      gallery: lintasartaGallery
+    },
+    {
+      index: 5,
+      name: 'Hutama Karya',
+      fullName: 'PT Hutama Karya (Persero)',
+      location: 'Jakarta Selatan, DKI Jakarta',
+      logo: hutamaKaryaLogo,
+      alt: 'Logo Hutama Karya',
+      summary: 'Dokumentasi pekerjaan infrastruktur jalan tol dan utilitas lapangan.',
+      gallery: powerGallery
+    },
+    {
+      index: 6,
+      name: 'Itera',
+      fullName: 'Institut Teknologi Sumatera (ITERA)',
+      location: 'Lampung Selatan, Lampung',
+      logo: iteraLogo,
+      alt: 'Logo Itera',
+      summary: 'Dokumentasi pengadaan dan layanan pendukung untuk lingkungan akademik.',
+      gallery: procurementGallery
+    },
+    {
+      index: 7,
+      name: 'FiberHome',
+      fullName: 'PT FiberHome Technologies Indonesia',
+      location: 'Semarang, Jawa Tengah',
+      logo: fiberhomeLogo,
+      alt: 'Logo FiberHome',
+      summary: 'Dokumentasi pekerjaan jaringan FTTH dan infrastruktur telekomunikasi.',
+      gallery: networkGallery
+    },
+    {
+      index: 8,
+      name: 'China Comservice Indonesia',
+      fullName: 'PT China Comservice Indonesia (CCSI)',
+      location: 'Bengkulu',
+      logo: ccciLogo,
+      alt: 'Logo China Comservice Indonesia',
+      summary: 'Dokumentasi pekerjaan jaringan fiber optic dan implementasi lapangan.',
+      gallery: digitalGallery
+    }
+  ] satisfies readonly Client[]
 } as const;
 
 export type SiteProject = (typeof site.projects)[number];
+export type SiteClient = (typeof site.clients)[number];

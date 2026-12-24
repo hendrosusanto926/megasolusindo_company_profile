@@ -1,188 +1,188 @@
 'use client';
 
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Building2, ChevronDown, Layers3, ShieldCheck } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
-import { useRef } from 'react';
+import { useEffect, useState } from 'react';
 
-import { containerClass } from '@/components/styles';
 import { site } from '@/data/site';
-import { cn } from '@/lib/utils';
 
-const heroImage = 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80';
-const heroInset = 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80';
+type HeroSlide = {
+  src: string;
+  alt: string;
+  title: string;
+  description: string;
+  objectPosition: string;
+};
+
+const heroSlides: readonly HeroSlide[] = [
+  {
+    src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2200&q=80',
+    alt: 'Struktur baja dan pekerjaan konstruksi bangunan',
+    title: 'Building Construction',
+    description: 'Pekerjaan struktur, sipil, dan konstruksi bangunan yang rapi dan terukur.',
+    objectPosition: 'center 45%'
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=80',
+    alt: 'Infrastruktur digital dan jaringan telekomunikasi',
+    title: 'Telecom Infrastructure',
+    description: 'Koneksi jaringan, fiber optic, dan implementasi infrastruktur telekomunikasi.',
+    objectPosition: 'center 42%'
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2200&q=80',
+    alt: 'Perangkat IT dan jaringan di ruang kerja modern',
+    title: 'IT Procurement',
+    description: 'Pengadaan perangkat IT, jaringan, dan solusi operasional berbasis kebutuhan proyek.',
+    objectPosition: 'center 48%'
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=80',
+    alt: 'Arsitektur modern dan struktur bangunan',
+    title: 'Planning & Engineering',
+    description: 'Survey, planning, dan engineering untuk menjaga presisi sejak awal pelaksanaan.',
+    objectPosition: 'center 35%'
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=80',
+    alt: 'Tim lapangan dengan dokumen dan koordinasi proyek',
+    title: 'Commissioning & Delivery',
+    description: 'Instalasi, commissioning, dan serah terima yang disiplin sampai tahap akhir.',
+    objectPosition: 'center 50%'
+  }
+] as const;
+
+const autoplayInterval = 4800;
 
 export function HeroSection() {
   const reducedMotion = useReducedMotion();
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 72]);
-  const glowY = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : -40]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPreloaded, setIsPreloaded] = useState(false);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.08
+  useEffect(() => {
+    let cancelled = false;
+
+    async function preloadSlides() {
+      await Promise.all(
+        heroSlides.map(
+          (slide) =>
+            new Promise<void>((resolve) => {
+              const image = new window.Image();
+              image.src = slide.src;
+              image.onload = () => resolve();
+              image.onerror = () => resolve();
+            })
+        )
+      );
+
+      if (!cancelled) {
+        setIsPreloaded(true);
       }
     }
-  };
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 28 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.72, ease: [0.22, 1, 0.36, 1] as const } }
-  };
+    preloadSlides();
 
-  const buttonPrimaryClass =
-    'inline-flex items-center justify-center gap-2 rounded-full bg-mint px-6 py-3.5 text-sm font-semibold text-ink shadow-[0_18px_50px_rgba(143,224,188,0.22)] transition hover:bg-paper focus:outline-none focus:ring-2 focus:ring-mint/30 focus:ring-offset-2 focus:ring-offset-ink';
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
-  const buttonSecondaryClass =
-    'inline-flex items-center justify-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-6 py-3.5 text-sm font-semibold text-paper transition hover:border-mint/35 hover:bg-white/[0.10] focus:outline-none focus:ring-2 focus:ring-mint/25 focus:ring-offset-2 focus:ring-offset-ink';
+  useEffect(() => {
+    if (reducedMotion || !isPreloaded) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % heroSlides.length);
+    }, autoplayInterval);
+
+    return () => window.clearInterval(timer);
+  }, [isPreloaded, reducedMotion]);
+
+  function goToSlide(nextIndex: number) {
+    setActiveIndex((current) => {
+      if (nextIndex < 0) {
+        return heroSlides.length - 1;
+      }
+
+      if (nextIndex >= heroSlides.length) {
+        return 0;
+      }
+
+      return nextIndex;
+    });
+  }
 
   return (
-    <section
-      ref={heroRef}
-      id="beranda"
-      data-nav-theme="dark"
-      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#08130F_0%,#0C1914_45%,#10241B_100%)] text-paper"
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_14%,rgba(143,224,188,0.18),transparent_24%),radial-gradient(circle_at_85%_18%,rgba(45,121,86,0.24),transparent_24%),radial-gradient(circle_at_50%_80%,rgba(255,255,255,0.06),transparent_22%)]" />
-      <div className="absolute inset-0 bg-hero-grid bg-[length:72px_72px] opacity-[0.16]" />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-mint/35 to-transparent" />
+    <section id="beranda" data-nav-theme="dark" className="relative isolate overflow-hidden bg-[#d9dee4] text-ink">
+      <div className="relative min-h-[100svh] w-full overflow-hidden bg-[#d9dee4]">
+        {heroSlides.map((slide, slideIndex) => {
+          const active = slideIndex === activeIndex;
 
-      <motion.div
-        aria-hidden="true"
-        className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-mint/10 blur-3xl"
-        style={reducedMotion ? undefined : { y: glowY }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-emerald/10 blur-3xl"
-        style={reducedMotion ? undefined : { y: glowY }}
-      />
-
-      <div className={cn(containerClass, 'relative grid min-h-[100svh] gap-14 pb-16 pt-28 lg:grid-cols-[0.94fr_1.06fr] lg:items-center lg:pb-24 lg:pt-36')}>
-        <motion.div variants={containerVariants} initial="hidden" animate="show" className="max-w-3xl">
-          <motion.p variants={itemVariants} className="text-xs font-semibold uppercase tracking-[0.38em] text-paper/62">
-            MEGASOLUSINDO
-          </motion.p>
-          <motion.p variants={itemVariants} className="mt-3 text-[0.72rem] font-semibold uppercase tracking-[0.32em] text-mint/80">
-            {site.tagline}
-          </motion.p>
-
-          <motion.h1 variants={itemVariants} className="mt-8 max-w-2xl font-display text-5xl leading-[0.92] tracking-tight sm:text-6xl lg:text-[5.8rem]">
-            <span className="block">Building Connections.</span>
-            <span className="block text-mint">Constructing The Future.</span>
-          </motion.h1>
-
-          <motion.p variants={itemVariants} className="mt-7 max-w-2xl text-lg leading-8 text-paper/76 sm:text-xl">
-            Menghadirkan solusi konstruksi bangunan, jaringan telekomunikasi, dan infrastruktur teknologi informasi dengan mengutamakan kualitas, profesionalisme, dan ketepatan waktu.
-          </motion.p>
-
-          <motion.div variants={itemVariants} className="mt-9 flex flex-col gap-4 sm:flex-row">
-            <a href="#kontak" className={buttonPrimaryClass}>
-              Diskusikan Proyek Anda
-              <ArrowRight className="h-4 w-4" />
-            </a>
-            <a href="#layanan" className={buttonSecondaryClass}>
-              Jelajahi Kapabilitas
-            </a>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="mt-8 flex flex-wrap gap-3 text-sm text-paper/72">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2">
-              <Layers3 className="h-4 w-4 text-mint" />
-              Survei, perencanaan, implementasi
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2">
-              <ShieldCheck className="h-4 w-4 text-mint" />
-              Instalasi sampai commissioning
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2">
-              <Building2 className="h-4 w-4 text-mint" />
-              Konstruksi bangunan dan pekerjaan sipil
-            </span>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="mt-10 inline-flex items-center gap-3 text-xs uppercase tracking-[0.34em] text-paper/48">
-            <span className="h-px w-10 bg-mint/35" />
-            Scroll untuk menjelajahi
-            <ChevronDown className="h-4 w-4 text-mint" />
-          </motion.div>
-        </motion.div>
-
-        <motion.div style={reducedMotion ? undefined : { y: visualY }} className="relative lg:pl-10">
-          <div className="relative overflow-hidden rounded-[2.35rem] border border-white/12 bg-white/[0.04] shadow-[0_30px_120px_rgba(0,0,0,0.46)]">
-            <div className="relative aspect-[4/5] min-h-[540px] w-full lg:min-h-[720px]">
+          return (
+            <motion.div
+              key={slide.src}
+              className="absolute inset-0"
+              initial={false}
+              animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 1.04 }}
+              transition={{ duration: reducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+              style={{ zIndex: active ? 2 : 1, pointerEvents: active ? 'auto' : 'none', willChange: 'opacity, transform' }}
+            >
               <Image
-                src={heroImage}
-                alt="Ilustrasi infrastruktur modern dan arsitektur digital"
+                src={slide.src}
+                alt={slide.alt}
                 fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 52vw"
-                className="object-cover opacity-85"
+                priority={slideIndex === 0}
+                sizes="100vw"
+                className="object-cover"
+                style={{ objectPosition: slide.objectPosition }}
               />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,19,15,0.12)_0%,rgba(8,19,15,0.42)_38%,rgba(8,19,15,0.92)_100%)]" />
+            </motion.div>
+          );
+        })}
 
-              <motion.svg
-                viewBox="0 0 1000 1200"
-                className="absolute inset-0 h-full w-full"
-                fill="none"
-                aria-hidden="true"
-              >
-                <motion.path
-                  d="M40 970 C 220 830, 310 760, 490 620 S 760 370, 965 430"
-                  stroke="rgba(143, 224, 188, 0.55)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  initial={reducedMotion ? false : { pathLength: 0, opacity: 0 }}
-                  animate={reducedMotion ? undefined : { pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 2.2, ease: 'easeInOut' }}
-                />
-                <motion.path
-                  d="M110 1030 C 260 900, 390 880, 560 760 S 820 540, 930 290"
-                  stroke="rgba(45, 121, 86, 0.45)"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeDasharray="8 14"
-                  initial={reducedMotion ? false : { pathLength: 0, opacity: 0 }}
-                  animate={reducedMotion ? undefined : { pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 2.8, ease: 'easeInOut', delay: 0.1 }}
-                />
-                <circle cx="490" cy="620" r="6" fill="#8FE0BC" />
-                <circle cx="760" cy="370" r="5" fill="#8FE0BC" opacity="0.9" />
-                <circle cx="930" cy="290" r="4" fill="#8FE0BC" opacity="0.8" />
-              </motion.svg>
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.02)_18%,rgba(23,43,77,0.12)_58%,rgba(23,43,77,0.72)_100%)]" />
+        <div className="absolute inset-x-0 top-0 h-36 bg-[linear-gradient(180deg,rgba(255,255,255,0.84)_0%,rgba(255,255,255,0.12)_56%,transparent_100%)]" />
 
-              <div className="absolute left-6 top-6 z-10 rounded-full border border-white/12 bg-white/[0.06] px-4 py-2 text-[0.68rem] uppercase tracking-[0.32em] text-paper/68 backdrop-blur-md">
-                Future Infrastructure
-              </div>
+        <div className="pointer-events-none absolute right-4 top-24 z-20 max-w-[13rem] text-right sm:right-6 sm:top-28 sm:max-w-[15rem] lg:right-14 lg:top-28 lg:max-w-[18rem]">
+          <p className="font-display text-[0.92rem] font-medium italic leading-6 tracking-[-0.02em] text-paper/92 drop-shadow-[0_6px_18px_rgba(0,0,0,0.38)] sm:text-[1.16rem] sm:leading-7 lg:text-[1.4rem] lg:leading-8">
+            "Building Foundations.
+            <span className="block">Connecting Futures."</span>
+          </p>
+        </div>
 
-              <div className="absolute right-6 top-6 z-10 hidden h-36 w-36 overflow-hidden rounded-[1.5rem] border border-white/12 bg-white/[0.06] shadow-[0_18px_50px_rgba(0,0,0,0.28)] lg:block">
-                <Image src={heroInset} alt="Ilustrasi perangkat digital dan komponen teknologi" fill sizes="144px" className="object-cover" />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,19,15,0.06),rgba(8,19,15,0.42))]" />
-              </div>
+        <div className="absolute inset-y-0 left-0 right-0 z-20 flex items-center justify-between px-3 sm:px-6 lg:px-8">
+          <button
+            type="button"
+            onClick={() => goToSlide(activeIndex - 1)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-white/14 text-paper backdrop-blur-md transition hover:border-white/60 hover:bg-white/24 focus:outline-none focus:ring-2 focus:ring-white/40 sm:h-12 sm:w-12"
+            aria-label="Slide sebelumnya"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => goToSlide(activeIndex + 1)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-white/14 text-paper backdrop-blur-md transition hover:border-white/60 hover:bg-white/24 focus:outline-none focus:ring-2 focus:ring-white/40 sm:h-12 sm:w-12"
+            aria-label="Slide berikutnya"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
 
-              <div className="absolute bottom-0 left-0 right-0 z-10 p-6 sm:p-8">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.08] p-5 backdrop-blur-md">
-                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-paper/58">Inti pelaksanaan</p>
-                    <p className="mt-3 text-lg font-display text-paper">Survey, perencanaan, implementasi</p>
-                    <p className="mt-2 text-sm leading-7 text-paper/74">Kerja terstruktur berbasis time plan untuk mendukung hasil yang tepat waktu.</p>
-                  </div>
-                  <div className="rounded-[1.35rem] border border-mint/20 bg-[#08130F]/70 p-5 backdrop-blur-md">
-                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-mint/75">Cakupan</p>
-                    <p className="mt-3 text-lg font-display text-paper">Konstruksi bangunan, telekomunikasi, dan pengadaan IT</p>
-                    <p className="mt-2 text-sm leading-7 text-paper/74">Dirancang untuk kebutuhan enterprise dan infrastruktur yang menuntut disiplin eksekusi.</p>
-                  </div>
-                </div>
-              </div>
+        <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent">
+          <div className="mx-auto max-w-[1600px] px-6 pb-8 pt-16 sm:px-10 lg:px-14 lg:pb-10 lg:pt-24">
+            <div className="max-w-4xl text-paper drop-shadow-[0_8px_24px_rgba(23,43,77,0.45)]">
+              <h1 className="max-w-4xl whitespace-nowrap font-display text-[clamp(1.45rem,4.6vw,5.2rem)] leading-[0.9] tracking-[-0.04em] text-paper sm:text-[clamp(2rem,5.2vw,6rem)]">
+                PT MEGASOLUSINDO
+              </h1>
+              <p className="mt-3 max-w-3xl text-[0.78rem] leading-7 text-paper/78 sm:text-[0.92rem] sm:leading-7">
+                {site.tagline}
+              </p>
             </div>
           </div>
-
-        </motion.div>
+        </div>
       </div>
     </section>
   );
