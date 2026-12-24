@@ -62,18 +62,6 @@ const networkGallery = [
   'https://images.unsplash.com/photo-1517363898874-73752b7f1b94?auto=format&fit=crop&w=1800&q=80'
 ] as const;
 
-const powerGallery = [
-  'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80'
-] as const;
-
-const procurementGallery = [
-  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80'
-] as const;
-
 const digitalGallery = [
   'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
   'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=80',
@@ -92,37 +80,21 @@ const securityGallery = [
   'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80'
 ] as const;
 
-const plnGallery = [
-  'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80'
-] as const;
+function clientGallery(folder: string, count: number): readonly string[] {
+  return Array.from({ length: count }, (_, index) => `/client-gallery/${folder}/${String(index + 1).padStart(2, '0')}.jpg`);
+}
 
-const bankIndonesiaGallery = [
-  'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1517363898874-73752b7f1b94?auto=format&fit=crop&w=1800&q=80'
-] as const;
+const plnGallery = clientGallery('pln', 7);
 
-const bukitAsamGallery = [
-  'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1800&q=80'
-] as const;
+const bankIndonesiaGallery = clientGallery('bi', 5);
 
-const lintasartaGallery = [
-  'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1517363898874-73752b7f1b94?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
-  'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80'
-] as const;
+const bukitAsamGallery = clientGallery('bukit-asam', 12);
+
+const lintasartaGallery = clientGallery('lintas-arta', 10);
+
+const powerGallery = clientGallery('hk', 3);
+
+const procurementGallery = clientGallery('itera', 4);
 
 export const site = {
   name: 'PT. Mitra Sukses Gemilang Solusi Indonesia',
@@ -139,7 +111,7 @@ export const site = {
     { label: 'Beranda', href: '#beranda' },
     { label: 'Tentang Kami', href: '#tentang-kami' },
     { label: 'Layanan', href: '#layanan' },
-    { label: 'Portfolio', href: '#portfolio' },
+    { label: 'Portofolio', href: '#portfolio' },
     { label: 'Kontak', href: '#kontak' },
   ],
   aboutParagraphs: [
@@ -158,63 +130,119 @@ export const site = {
   services: [
     {
       number: '01',
-      label: 'Building Construction',
-      title: 'Konstruksi Bangunan',
-      description:
-        'Kapabilitas tambahan untuk mendukung pekerjaan bangunan dan konstruksi sipil yang membutuhkan koordinasi lapangan yang rapi, eksekusi terukur, dan ketepatan waktu.',
-      bullets: ['Pekerjaan bangunan', 'Renovasi dan finishing', 'Koordinasi lapangan', 'Serah terima proyek'],
-      note: 'Mendukung pekerjaan konstruksi bangunan, renovasi, dan finishing.',
-      image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi pekerjaan konstruksi bangunan dengan struktur gedung dan aktivitas lapangan'
+      label: 'Arsitektur & RAB',
+      title: 'Desain & Perencanaan',
+      description: 'Tahap awal untuk menyusun konsep, dokumen teknis, dan estimasi biaya sebelum proyek berjalan.',
+      bullets: ['Desain arsitektur dan interior.', 'Gambar kerja (DED) dan 3D.', 'RAB dan perencanaan teknis.'],
+      note: 'Mendukung konsep hingga dokumen teknis siap eksekusi.',
+      image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Tim menyusun gambar kerja dan perencanaan teknis di meja kerja'
     },
     {
       number: '02',
-      label: 'Fiber Optic Infrastructure',
-      title: 'Konstruksi Fiber Optic',
-      description:
-        'Kapabilitas inti untuk pembangunan jaringan telekomunikasi yang membutuhkan presisi teknis, disiplin eksekusi, dan koordinasi lapangan yang rapi.',
-      bullets: ['Outside Plant (OSP)', 'ODC Construction', 'Fiber Optic Termination', 'PSB', 'Managed Services'],
-      note:
-        'Layanan ini mencakup konstruksi OSP, pembangunan ODC, terminasi fiber optic, PSB, dan managed service.',
-      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi infrastruktur digital dan perangkat telekomunikasi berlapis cahaya hijau'
+      label: 'Gedung & Struktur',
+      title: 'Konstruksi & Pembangunan',
+      description: 'Eksekusi pembangunan yang rapi untuk gedung dan infrastruktur bangunan.',
+      bullets: ['Pembangunan gedung.', 'Pekerjaan sipil dan struktur.', 'Pekerjaan fasilitas bangunan.'],
+      note: 'Dari pondasi hingga penyelesaian pekerjaan bangunan.',
+      image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Pekerjaan konstruksi bangunan pada struktur gedung'
     },
     {
       number: '03',
-      label: 'IT Equipment & Network Procurement',
-      title: 'Pengadaan Perangkat IT dan Jaringan',
-      description:
-        'Layanan pengadaan yang mendukung kebutuhan perangkat IT dan jaringan untuk kebutuhan proyek skala enterprise.',
-      bullets: ['IT equipment procurement', 'Network equipment procurement', 'Supplier services'],
-      note: 'Pengadaan peralatan IT dan jaringan untuk kebutuhan proyek dan operasional.',
+      label: 'Fiber Optik',
+      title: 'Konstruksi & Maintenance Jaringan Fiber Optik',
+      description: 'Pembangunan dan pemeliharaan jaringan fiber optik untuk kebutuhan konektivitas lapangan.',
+      bullets: ['Konstruksi jaringan fiber optik.', 'Maintenance jaringan fiber optik.'],
+      note: 'Mendukung instalasi dan pemeliharaan jaringan FO.',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Pekerjaan jaringan fiber optik dan infrastruktur telekomunikasi'
+    },
+    {
+      number: '04',
+      label: 'Renovasi & Perawatan',
+      title: 'Renovasi & Pemeliharaan',
+      description: 'Perbaikan dan perawatan area bangunan agar tetap aman, rapi, dan layak pakai.',
+      bullets: ['Renovasi gedung dan kantor.', 'Perbaikan atap, plafon, lantai, dan dinding.', 'Pengecatan dan pemeliharaan bangunan.'],
+      note: 'Menjaga aset bangunan tetap prima dan fungsional.',
+      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Area bangunan modern yang sedang diperbarui dan dirawat'
+    },
+    {
+      number: '05',
+      label: 'Taman & Lanskap',
+      title: 'Pertamanan & Lanskap',
+      description: 'Penataan area hijau untuk memperkuat tampilan dan kenyamanan lingkungan.',
+      bullets: ['Pembuatan dan desain taman.', 'Penanaman dan penghijauan.', 'Pemeliharaan area taman.'],
+      note: 'Cocok untuk area kantor, gedung, dan fasilitas proyek.',
+      image: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Area taman dan lanskap hijau yang tertata'
+    },
+    {
+      number: '06',
+      label: 'Kelistrikan',
+      title: 'Instalasi Kelistrikan',
+      description: 'Pekerjaan instalasi listrik untuk mendukung operasi bangunan dan fasilitas.',
+      bullets: ['Instalasi listrik bangunan.', 'Panel dan jaringan listrik.', 'Penerangan dan kabel bawah tanah.'],
+      note: 'Fokus pada keamanan dan keandalan sistem.',
+      image: 'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Pekerjaan instalasi listrik dan jaringan utilitas'
+    },
+    {
+      number: '07',
+      label: 'Signage Bangunan',
+      title: 'Signage & Identitas Bangunan',
+      description: 'Pembuatan media identitas dan petunjuk visual untuk bangunan dan area usaha.',
+      bullets: ['Huruf timbul dan logo gedung.', 'Papan nama dan petunjuk.', 'Neon box dan signage gedung.'],
+      note: 'Menunjang identitas visual yang rapi dan mudah dikenali.',
       image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
-      alt: 'Ilustrasi tim teknis dan perangkat jaringan untuk pengadaan infrastruktur IT'
+      alt: 'Papan identitas bangunan dan perlengkapan signage'
+    },
+    {
+      number: '08',
+      label: 'Pekerjaan Ketinggian',
+      title: 'Pekerjaan Khusus & Ketinggian',
+      description: 'Pekerjaan teknis yang membutuhkan akses, peralatan, dan kontrol keselamatan tambahan.',
+      bullets: ['Pekerjaan atap dan fasad.', 'Pemasangan signage di ketinggian.', 'Pekerjaan instalasi dan perbaikan area sulit dijangkau.'],
+      note: 'Memerlukan pengalaman lapangan dan prosedur kerja yang disiplin.',
+      image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Tim lapangan melakukan pekerjaan pada area ketinggian'
+    },
+    {
+      number: '09',
+      label: 'Survei & Konsultasi',
+      title: 'Survei & Konsultasi Teknis',
+      description: 'Tahap awal untuk memastikan kebutuhan teknis, kondisi lapangan, dan arah pelaksanaan proyek.',
+      bullets: ['Survei dan pengukuran lapangan.', 'Pemeriksaan kondisi bangunan.', 'Konsultasi dan pengawasan konstruksi.'],
+      note: 'Membantu keputusan teknis yang lebih tepat sejak awal.',
+      image: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Tim melakukan survei dan diskusi teknis di lokasi proyek'
     }
   ],
   whyPartnerWithUs: [
     {
       number: '01',
-      title: 'Experienced Professionals',
-      description: 'Didukung tenaga teknis yang berpengalaman dalam konstruksi bangunan, jaringan telekomunikasi, dan infrastruktur pendukung.'
+      title: 'Profesional Berpengalaman',
+      description: 'Didukung tenaga teknis berpengalaman di bidang konstruksi bangunan, jaringan telekomunikasi, dan infrastruktur pendukung.'
     },
     {
       number: '02',
-      title: 'Structured Execution',
-      description: 'Survey, planning, dan implementasi dijalankan mengikuti time plan yang telah ditetapkan untuk setiap jenis proyek.'
+      title: 'Pelaksanaan Terstruktur',
+      description: 'Survei, perencanaan, dan implementasi dijalankan mengikuti rencana waktu yang telah ditetapkan untuk setiap jenis proyek.'
     },
     {
       number: '03',
-      title: 'Quality Commitment',
+      title: 'Komitmen Mutu',
       description: 'Kualitas menjadi fokus utama dalam setiap tahap pekerjaan dan serah terima hasil.'
     },
     {
       number: '04',
-      title: 'Collaborative Partnership',
-      description: 'Membangun hubungan kerja yang efektif dengan client, owner proyek, dan partner di sektor konstruksi maupun telekomunikasi.'
+      title: 'Kemitraan Kolaboratif',
+      description: 'Membangun hubungan kerja yang efektif dengan klien, pemilik proyek, dan mitra di sektor konstruksi maupun telekomunikasi.'
     },
     {
       number: '05',
-      title: 'Continuous Innovation',
+      title: 'Inovasi Berkelanjutan',
       description: 'Mengikuti perkembangan teknologi dan meningkatkan kemampuan sumber daya manusia secara berkelanjutan agar layanan tetap relevan.'
     }
   ],

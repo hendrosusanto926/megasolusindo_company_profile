@@ -24,19 +24,19 @@ export function ClientSection() {
       <div className={cn(containerClass, 'relative')}>
         <Reveal>
           <SectionHeading
-            eyebrow="06 / CLIENT LOGOS"
-            title="Selected Client Logos."
-            description="Empat client pertama sudah dipasang dari folder client logo. Detail pekerjaan dan dokumentasi final akan menyusul setelah asset diupload."
+            eyebrow="KLIEN"
+            title="Logo Klien Terpilih"
+            description="Seluruh logo klien sudah dipasang dari folder logo klien. Detail pekerjaan dan dokumentasi final akan menyusul setelah aset diunggah."
             className="max-w-4xl"
           />
         </Reveal>
 
         <Reveal delay={0.04}>
           <div className="mt-10 grid gap-4 rounded-[1.5rem] border border-line bg-white p-5 shadow-[0_16px_60px_rgba(23,43,77,0.06)] md:grid-cols-2 xl:grid-cols-4">
-            <ClientStat label="Client" value={`${site.clients.length} brand`} />
-            <ClientStat label="Logo source" value="Folder client logo" />
-            <ClientStat label="Gallery" value="5 dummy foto/client" />
-            <ClientStat label="Status detail" value="Menyusul upload asset" />
+            <ClientStat label="Klien" value={`${site.clients.length} klien`} />
+            <ClientStat label="Sumber logo" value="Folder logo klien" />
+            <ClientStat label="Galeri" value="5 foto per klien" />
+            <ClientStat label="Status rincian" value="Menyusul unggah aset" />
           </div>
         </Reveal>
 
@@ -66,7 +66,7 @@ export function ClientSection() {
 
                   <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
                     <span className="rounded-full border border-white/18 bg-white/92 px-3 py-2 text-[0.64rem] font-semibold uppercase tracking-[0.28em] text-ink/72 shadow-[0_8px_24px_rgba(23,43,77,0.08)] backdrop-blur-md">
-                      Client {String(client.index).padStart(2, '0')}
+                      Klien {String(client.index).padStart(2, '0')}
                     </span>
                   </div>
 
@@ -76,11 +76,11 @@ export function ClientSection() {
                 </div>
 
                 <div className="flex flex-1 flex-col border-t border-line p-5">
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-mint">Client</p>
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-mint">Klien</p>
                   <h3 className="mt-2 font-display text-2xl leading-tight text-ink sm:text-[1.65rem]">{client.name}</h3>
                   <p className="mt-3 text-sm leading-7 text-muted">{client.summary}</p>
                   <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink/72 transition group-hover:text-mint">
-                    Open detail
+                    Lihat detail
                     <ArrowRight className="h-4 w-4" />
                   </div>
                 </div>
@@ -91,10 +91,10 @@ export function ClientSection() {
 
         <div className="mt-10 flex flex-col gap-4 rounded-[1.5rem] border border-line bg-white p-5 text-sm text-muted shadow-[0_16px_60px_rgba(23,43,77,0.06)] sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-3xl leading-7">
-            Logo resmi sudah dipakai dari folder client logo. Detail proyek dan foto final tinggal diganti ketika asset asli sudah tersedia.
+            Logo resmi sudah dipakai dari folder logo klien. Detail proyek dan foto final tinggal disesuaikan ketika aset asli sudah tersedia.
           </p>
           <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 font-semibold text-mint transition hover:text-ink">
-            Diskusikan kebutuhan client
+            Diskusikan kebutuhan klien
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>
@@ -180,7 +180,7 @@ export function ClientModal({ client, open, onClose }: ClientModalProps) {
               type="button"
               onClick={onClose}
               className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-ink transition hover:border-mint/35 hover:bg-surface"
-              aria-label="Tutup detail client"
+              aria-label="Tutup detail klien"
             >
               <X className="h-5 w-5" />
             </button>
@@ -191,7 +191,7 @@ export function ClientModal({ client, open, onClose }: ClientModalProps) {
                   <div className="relative aspect-[16/10]">
                     <Image
                       src={activeImage}
-                      alt={`${client.fullName} photo ${activeIndex + 1}`}
+                      alt={`Foto ${activeIndex + 1} dari ${client.fullName}`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 78vw"
                       className="object-cover"
@@ -215,7 +215,7 @@ export function ClientModal({ client, open, onClose }: ClientModalProps) {
                         <div className="relative aspect-[4/3]">
                           <Image
                             src={image}
-                            alt={`${client.fullName} photo ${index + 1}`}
+                            alt={`Foto ${index + 1} dari ${client.fullName}`}
                             fill
                             sizes="(max-width: 1024px) 33vw, 10vw"
                             className={cn('object-cover transition duration-500 group-hover:scale-105', index === activeIndex && 'scale-105')}
@@ -232,8 +232,8 @@ export function ClientModal({ client, open, onClose }: ClientModalProps) {
                   </p>
 
                   <dl className="grid gap-4 sm:grid-cols-2">
-                    <MetaRow label="Client" value={client.fullName} />
-                    <MetaRow label="Location" value={client.location} />
+                    <MetaRow label="Klien" value={client.fullName} />
+                    <MetaRow label="Lokasi" value={client.location} />
                   </dl>
                 </div>
               </div>

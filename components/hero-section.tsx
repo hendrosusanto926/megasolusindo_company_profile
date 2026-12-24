@@ -2,13 +2,18 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 import { useEffect, useState } from 'react';
 
+import beranda1Image from '../brand/beranda1.jpeg';
+import beranda2Image from '../brand/beranda2.jpeg';
+import beranda3Image from '../brand/beranda3.jpeg';
+import beranda4Image from '../brand/beranda4.jpeg';
+import beranda5Image from '../brand/beranda5.jpeg';
 import { site } from '@/data/site';
 
 type HeroSlide = {
-  src: string;
+  src: string | StaticImageData;
   alt: string;
   title: string;
   description: string;
@@ -17,39 +22,39 @@ type HeroSlide = {
 
 const heroSlides: readonly HeroSlide[] = [
   {
-    src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2200&q=80',
-    alt: 'Struktur baja dan pekerjaan konstruksi bangunan',
-    title: 'Building Construction',
-    description: 'Pekerjaan struktur, sipil, dan konstruksi bangunan yang rapi dan terukur.',
-    objectPosition: 'center 45%'
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=80',
-    alt: 'Infrastruktur digital dan jaringan telekomunikasi',
-    title: 'Telecom Infrastructure',
-    description: 'Koneksi jaringan, fiber optic, dan implementasi infrastruktur telekomunikasi.',
+    src: beranda1Image,
+    alt: 'Pekerja konstruksi melakukan perbaikan atap rumah',
+    title: 'Perbaikan Atap',
+    description: 'Pekerjaan perbaikan atap dan area bangunan yang memerlukan ketelitian lapangan.',
     objectPosition: 'center 42%'
   },
   {
-    src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2200&q=80',
-    alt: 'Perangkat IT dan jaringan di ruang kerja modern',
-    title: 'IT Procurement',
-    description: 'Pengadaan perangkat IT, jaringan, dan solusi operasional berbasis kebutuhan proyek.',
-    objectPosition: 'center 48%'
+    src: beranda2Image,
+    alt: 'Tim teknis melakukan survei lapangan di area konstruksi terbuka',
+    title: 'Survei Lapangan',
+    description: 'Pengukuran, observasi, dan koordinasi awal untuk memastikan kesiapan proyek.',
+    objectPosition: 'center 62%'
   },
   {
-    src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=80',
-    alt: 'Arsitektur modern dan struktur bangunan',
-    title: 'Planning & Engineering',
-    description: 'Survey, planning, dan engineering untuk menjaga presisi sejak awal pelaksanaan.',
-    objectPosition: 'center 35%'
+    src: beranda3Image,
+    alt: 'Pekerjaan scaffolding dan perbaikan fasad bangunan',
+    title: 'Renovasi Bangunan',
+    description: 'Perbaikan, renovasi, dan pekerjaan fasad untuk menjaga bangunan tetap optimal.',
+    objectPosition: 'center 40%'
   },
   {
-    src: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=80',
-    alt: 'Tim lapangan dengan dokumen dan koordinasi proyek',
-    title: 'Commissioning & Delivery',
-    description: 'Instalasi, commissioning, dan serah terima yang disiplin sampai tahap akhir.',
-    objectPosition: 'center 50%'
+    src: beranda4Image,
+    alt: 'Struktur lapangan dan pekerjaan proyek utilitas di area terbuka',
+    title: 'Kesiapan Lahan',
+    description: 'Penguatan area kerja dan kesiapan lapangan untuk mendukung pelaksanaan proyek.',
+    objectPosition: 'center 55%'
+  },
+  {
+    src: beranda5Image,
+    alt: 'Teknisi melakukan pekerjaan kabel udara pada tiang utilitas',
+    title: 'Jaringan Udara',
+    description: 'Pekerjaan kabel dan utilitas jaringan pada area lapangan dengan akses ketinggian.',
+    objectPosition: 'center 45%'
   }
 ] as const;
 
@@ -63,6 +68,10 @@ const heroPartners = [
   'Institut Teknologi Sumatera (ITERA)'
 ] as const;
 
+function getSlideSrc(src: HeroSlide['src']) {
+  return typeof src === 'string' ? src : src.src;
+}
+
 export function HeroSection() {
   const reducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -72,17 +81,17 @@ export function HeroSection() {
     let cancelled = false;
 
     async function preloadSlides() {
-      await Promise.all(
-        heroSlides.map(
-          (slide) =>
-            new Promise<void>((resolve) => {
-              const image = new window.Image();
-              image.src = slide.src;
-              image.onload = () => resolve();
-              image.onerror = () => resolve();
-            })
-        )
-      );
+        await Promise.all(
+          heroSlides.map(
+            (slide) =>
+              new Promise<void>((resolve) => {
+                const image = new window.Image();
+                image.src = getSlideSrc(slide.src);
+                image.onload = () => resolve();
+                image.onerror = () => resolve();
+              })
+          )
+        );
 
       if (!cancelled) {
         setIsPreloaded(true);
@@ -127,10 +136,11 @@ export function HeroSection() {
       <div className="relative min-h-[100svh] w-full overflow-hidden bg-[#d9dee4]">
         {heroSlides.map((slide, slideIndex) => {
           const active = slideIndex === activeIndex;
+          const slideSrc = getSlideSrc(slide.src);
 
           return (
             <motion.div
-              key={slide.src}
+              key={slideSrc}
               className="absolute inset-0"
               initial={false}
               animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 1.04 }}
@@ -177,7 +187,7 @@ export function HeroSection() {
             <div className="grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-end">
               <div className="max-w-4xl text-paper drop-shadow-[0_8px_24px_rgba(23,43,77,0.45)]">
                 <p className="text-[0.66rem] font-semibold uppercase tracking-[0.36em] text-mint/78 sm:text-[0.72rem]">
-                  2026 / NATIONAL PARTNERS
+                  2026 / MITRA NASIONAL
                 </p>
                 <h1 className="mt-4 whitespace-nowrap font-display text-[clamp(1.9rem,5vw,5.4rem)] leading-[0.9] tracking-[-0.04em] text-paper sm:text-[clamp(2.4rem,5.6vw,6.2rem)]">
                   MEGASOLUSINDO

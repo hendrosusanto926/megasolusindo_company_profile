@@ -22,7 +22,7 @@ export function ProjectPortfolioSection() {
 
       <div className={cn(containerClass, 'relative')}>
         <Reveal>
-          <SectionHeading eyebrow="05 / PORTFOLIO" title="Portfolio" className="max-w-3xl" />
+          <SectionHeading eyebrow="PORTOFOLIO" title="Proyek Pilihan" className="max-w-3xl" />
         </Reveal>
 
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">

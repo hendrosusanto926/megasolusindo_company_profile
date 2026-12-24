@@ -32,8 +32,7 @@ export function HomePartnerLogosSection() {
 
       <div className={cn(containerClass, 'relative')}>
         <div className="w-full">
-          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-mint">Trusted Network</p>
-          <h2 className="mt-4 font-display text-3xl tracking-tight text-ink sm:text-4xl lg:text-5xl">Mitra Strategis & Client</h2>
+          <h2 className="font-display text-3xl tracking-tight text-ink sm:text-4xl lg:text-5xl">Mitra Strategis</h2>
           <p className="mt-5 max-w-none text-base leading-8 text-muted sm:text-lg">
             MEGASOLUSINDO telah menjadi mitra kunci bagi sejumlah institusi dan perusahaan terkemuka di Indonesia yang meliputi PT Bukit Asam Tbk, Bank Indonesia,
             PT PLN (Persero), PT Aplikanusa Lintasarta, Institut Teknologi Sumatera (ITERA), PT Hutama Karya (Persero), PT FiberHome Technologies Indonesia,

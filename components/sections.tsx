@@ -23,7 +23,7 @@ export function AboutSection() {
       <div className={containerClass}>
         <Reveal>
           <SectionHeading
-            eyebrow="TENTANG PERUSAHAAN"
+            eyebrow="TENTANG KAMI"
             title="MEGASOLUSINDO"
             description="PT. Mitra Sukses Gemilang Solusi Indonesia bergerak di bidang jasa konstruksi bangunan, telekomunikasi, dan maintenance jaringan fiber optik."
             className="max-w-4xl"
@@ -50,16 +50,16 @@ export function AboutSection() {
 
             <div className="grid gap-4 md:grid-cols-3">
               <div className={cn(cardInsetClass, 'p-5')}>
-                <p className="text-[0.66rem] font-semibold uppercase tracking-[0.3em] text-forest/65">Established</p>
+                <p className="text-[0.66rem] font-semibold uppercase tracking-[0.3em] text-forest/65">Berdiri</p>
                 <p className="mt-3 font-display text-3xl text-charcoal">{site.established}</p>
               </div>
               <div className={cn(cardInsetClass, 'p-5')}>
-                <p className="text-[0.66rem] font-semibold uppercase tracking-[0.3em] text-forest/65">Headquarters</p>
+                <p className="text-[0.66rem] font-semibold uppercase tracking-[0.3em] text-forest/65">Kantor Pusat</p>
                 <p className="mt-3 font-display text-2xl text-charcoal">Bandar Lampung</p>
               </div>
               <div className={cn(cardInsetClass, 'p-5')}>
-                <p className="text-[0.66rem] font-semibold uppercase tracking-[0.3em] text-forest/65">Delivery</p>
-                <p className="mt-3 font-display text-2xl text-charcoal">Survey to handover</p>
+                <p className="text-[0.66rem] font-semibold uppercase tracking-[0.3em] text-forest/65">Penyerahan</p>
+                <p className="mt-3 font-display text-2xl text-charcoal">Survei hingga serah terima</p>
               </div>
             </div>
 
@@ -107,9 +107,9 @@ export function ServicesSection() {
       <div className={containerClass}>
         <Reveal>
           <SectionHeading
-            eyebrow="02 / OUR EXPERTISE"
-            title="Integrated Construction & Infrastructure Capabilities."
-            description="Layanan utama perusahaan mencakup konstruksi bangunan, fiber optic, dan pengadaan IT serta jaringan."
+            eyebrow="LAYANAN KAMI"
+            title="Kategori Layanan Perusahaan"
+            description="Rangkaian layanan mencakup desain, konstruksi, maintenance, lanskap, kelistrikan, signage, survei, dan pekerjaan teknis khusus di lapangan."
             className="max-w-4xl"
           />
         </Reveal>
@@ -137,8 +137,12 @@ function ServicePanel({ service, reverse = false }: { service: (typeof site.serv
         </div>
 
         <div className={cn('relative space-y-6 p-6 sm:p-8 lg:p-10', reverse && 'lg:col-start-1')}>
-          <div>
+          <div className="space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.34em] text-mint">
+              {service.number} / {service.label}
+            </p>
             <h3 className="font-display text-4xl leading-none text-charcoal sm:text-5xl">{service.title}</h3>
+            <p className="max-w-2xl text-sm leading-7 text-muted sm:text-base">{service.description}</p>
           </div>
 
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -161,8 +165,8 @@ export function WhyChooseUsSection() {
       <div className={containerClass}>
         <Reveal>
           <SectionHeading
-            eyebrow="03 / WHY PARTNER WITH US"
-            title="Precision in Every Project."
+            eyebrow="MENGAPA KAMI"
+            title="Presisi di Setiap Proyek"
             description="Lima prinsip kerja perusahaan mencerminkan kualitas, ketepatan, dan profesionalisme di setiap proyek."
             className="max-w-4xl"
           />
@@ -175,7 +179,6 @@ export function WhyChooseUsSection() {
                 <li key={item.title} className="grid gap-4 py-6 lg:grid-cols-[auto_0.88fr_1.32fr] lg:items-start lg:gap-6">
                   <div className="font-display text-4xl leading-none text-forest/65">{item.number}</div>
                   <div>
-                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-forest/58">Principle</p>
                     <h3 className="mt-3 font-display text-2xl text-charcoal">{item.title}</h3>
                   </div>
                   <p className="text-sm leading-8 text-muted sm:text-base">{item.description}</p>
@@ -198,8 +201,8 @@ export function VisionMissionSection() {
       <div className={cn(containerClass, 'relative')}>
         <Reveal>
           <SectionHeading
-            eyebrow="04 / OUR DIRECTION"
-            title="Vision & Mission"
+            eyebrow="VISI & MISI"
+            title="Visi & Misi"
             className="max-w-3xl"
           />
         </Reveal>
@@ -207,14 +210,14 @@ export function VisionMissionSection() {
         <div className="mt-14 grid gap-6 lg:grid-cols-2 lg:items-stretch">
           <Reveal className="h-full">
             <article className={cn(cardClass, 'flex h-full flex-col p-6 sm:p-8 lg:p-10')}>
-              <p className="text-xs font-semibold uppercase tracking-[0.34em] text-mint">Vision</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.34em] text-mint">Visi</p>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-ink sm:text-base">{site.vision}</p>
             </article>
           </Reveal>
 
           <Reveal delay={0.08} className="h-full">
             <article className={cn(cardClass, 'flex h-full flex-col p-6 sm:p-8 lg:p-10')}>
-              <p className="text-xs font-semibold uppercase tracking-[0.34em] text-mint">Mission</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.34em] text-mint">Misi</p>
 
               <div className="mt-6 grid gap-4">
                 {site.missions.map((mission, index) => (

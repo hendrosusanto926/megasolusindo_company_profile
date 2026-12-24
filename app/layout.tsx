@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { site } from '@/data/site';
 import './globals.css';
 
 const inter = Inter({
@@ -36,6 +37,9 @@ export const metadata: Metadata = {
     'MEGASOLUSINDO Bandar Lampung'
   ],
   authors: [{ name: 'PT. Mitra Sukses Gemilang Solusi Indonesia' }],
+  icons: {
+    icon: site.brandSymbolLogo.src
+  },
   openGraph: {
     title: 'MEGASOLUSINDO | Konstruksi Bangunan, Telekomunikasi, dan Infrastruktur',
     description:
