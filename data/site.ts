@@ -125,7 +125,7 @@ const lintasartaGallery = [
 export const site = {
   name: 'PT. Mitra Sukses Gemilang Solusi Indonesia',
   brand: 'MEGASOLUSINDO',
-  tagline: 'ENGINEERING, CONSTRUCTION, INFRASTRUCTURE SOLUTIONS & MAINTENANCE',
+  tagline: 'Mitra Strategis Konstruksi Bangunan Gedung & Infrastruktur Digital Terpercaya',
   shortDescription:
     'Perusahaan jasa konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT di Bandar Lampung yang berfokus pada survei, perencanaan, implementasi, instalasi, dan commissioning.',
   email: 'admin@megasolusindo.co.id',
@@ -139,15 +139,16 @@ export const site = {
     { label: 'Kontak', href: '#kontak' },
   ],
   aboutParagraphs: [
-    'PT. Mitra Sukses Gemilang Solusi Indonesia (MEGASOLUSINDO) adalah perusahaan swasta yang bergerak di bidang jasa konstruksi bangunan dan infrastruktur telekomunikasi, serta berdiri pada 5 Juli 2017 di Bandar Lampung.',
-    'Perusahaan ini didukung tenaga ahli berpengalaman dalam pekerjaan bangunan, jaringan telekomunikasi, dan pengadaan perangkat IT, dengan cakupan pekerjaan mulai dari instalasi hingga commissioning.',
-    'MEGASOLUSINDO menjalankan pekerjaan secara terstruktur melalui survei, perencanaan, dan implementasi untuk menjaga kualitas hasil kerja serta ketepatan waktu penyelesaian.'
+    'PT. Mitra Sukses Gemilang Solusi Indonesia atau disingkat MEGASOLUSINDO adalah satu perusahaan swasta yang bergerak di bidang jasa konstruksi, didirikan pada tanggal 5 Juli 2017 dan berkedudukan di Bandar Lampung.',
+    'Pendirian PT. MEGASOLUSINDO ini disahkan oleh Notaris Arbani, SH. M.Kn yang berkedudukan di Kabupaten Lampung Selatan.',
+    'PT. MEGASOLUSINDO didukung oleh tenaga ahli yang berpengalaman dalam bidang pekerjaan konstruksi pembangunan gedung, konstruksi jaringan telekomunikasi, serta maintenance jaringan fiber optik.',
+    'PT. MEGASOLUSINDO telah berkembang pesat dan menunjukkan kemampuan memberikan pelayanan jasa konstruksi yang meliputi survei, perencanaan, dan implementasi pekerjaan dengan menerapkan sistem kerja yang terstruktur mengacu pada time plan yang telah ditetapkan untuk mencapai target penyelesaian pekerjaan tepat waktu.'
   ],
   aboutHighlights: [
-    'Konstruksi bangunan dan infrastruktur',
-    'Instalasi hingga commissioning',
+    'Pembangunan gedung',
+    'Konstruksi jaringan telekomunikasi',
+    'Maintenance jaringan fiber optik',
     'Survei, perencanaan, dan implementasi',
-    'Time plan yang terstruktur',
     'Tenaga ahli berpengalaman'
   ],
   services: [

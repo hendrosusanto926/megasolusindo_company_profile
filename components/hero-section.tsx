@@ -55,6 +55,14 @@ const heroSlides: readonly HeroSlide[] = [
 
 const autoplayInterval = 4800;
 
+const heroPartners = [
+  'PT Bukit Asam Tbk',
+  'Bank Indonesia',
+  'PT PLN (Persero)',
+  'PT Aplikanusa Lintasarta',
+  'Institut Teknologi Sumatera (ITERA)'
+] as const;
+
 export function HeroSection() {
   const reducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -145,13 +153,6 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.02)_18%,rgba(23,43,77,0.12)_58%,rgba(23,43,77,0.72)_100%)]" />
         <div className="absolute inset-x-0 top-0 h-36 bg-[linear-gradient(180deg,rgba(255,255,255,0.84)_0%,rgba(255,255,255,0.12)_56%,transparent_100%)]" />
 
-        <div className="pointer-events-none absolute right-4 top-24 z-20 max-w-[13rem] text-right sm:right-6 sm:top-28 sm:max-w-[15rem] lg:right-14 lg:top-28 lg:max-w-[18rem]">
-          <p className="font-display text-[0.92rem] font-medium italic leading-6 tracking-[-0.02em] text-paper/92 drop-shadow-[0_6px_18px_rgba(0,0,0,0.38)] sm:text-[1.16rem] sm:leading-7 lg:text-[1.4rem] lg:leading-8">
-            "Building Foundations.
-            <span className="block">Connecting Futures."</span>
-          </p>
-        </div>
-
         <div className="absolute inset-y-0 left-0 right-0 z-20 flex items-center justify-between px-3 sm:px-6 lg:px-8">
           <button
             type="button"
@@ -173,13 +174,36 @@ export function HeroSection() {
 
         <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent">
           <div className="mx-auto max-w-[1600px] px-6 pb-8 pt-16 sm:px-10 lg:px-14 lg:pb-10 lg:pt-24">
-            <div className="max-w-4xl text-paper drop-shadow-[0_8px_24px_rgba(23,43,77,0.45)]">
-              <h1 className="max-w-4xl whitespace-nowrap font-display text-[clamp(1.45rem,4.6vw,5.2rem)] leading-[0.9] tracking-[-0.04em] text-paper sm:text-[clamp(2rem,5.2vw,6rem)]">
-                PT MEGASOLUSINDO
-              </h1>
-              <p className="mt-3 max-w-3xl text-[0.78rem] leading-7 text-paper/78 sm:text-[0.92rem] sm:leading-7">
-                {site.tagline}
-              </p>
+            <div className="grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-end">
+              <div className="max-w-4xl text-paper drop-shadow-[0_8px_24px_rgba(23,43,77,0.45)]">
+                <p className="text-[0.66rem] font-semibold uppercase tracking-[0.36em] text-mint/78 sm:text-[0.72rem]">
+                  2026 / NATIONAL PARTNERS
+                </p>
+                <h1 className="mt-4 whitespace-nowrap font-display text-[clamp(1.9rem,5vw,5.4rem)] leading-[0.9] tracking-[-0.04em] text-paper sm:text-[clamp(2.4rem,5.6vw,6.2rem)]">
+                  MEGASOLUSINDO
+                </h1>
+                <p className="mt-4 max-w-3xl text-[clamp(1.02rem,1.7vw,1.5rem)] leading-[1.18] font-medium text-paper/94 sm:leading-[1.12]">
+                  {site.tagline}
+                </p>
+                <p className="mt-5 max-w-3xl text-sm leading-8 text-paper/78 sm:text-base">
+                  Sepanjang tahun 2026, Megasolusindo terus membuktikan komitmen dan kualitas kerjanya dengan dipercaya oleh berbagai institusi terkemuka di Indonesia. Kami bangga menjadi bagian dari kemajuan infrastruktur fisik dan jaringan fiber optik bersama mitra strategis kami:
+                </p>
+                <p className="mt-5 max-w-3xl text-sm leading-8 text-paper/84 sm:text-base">
+                  Dari fondasi gedung yang kokoh hingga konektivitas jaringan berkecepatan tinggi, kami hadir memberikan standar presisi tertinggi untuk setiap proyek Anda.
+                </p>
+              </div>
+
+              <div className="max-w-xl rounded-[1.45rem] border border-white/12 bg-white/[0.08] p-5 text-paper shadow-[0_22px_60px_rgba(0,0,0,0.16)] backdrop-blur-md lg:ml-auto">
+                <p className="text-[0.66rem] font-semibold uppercase tracking-[0.34em] text-mint/80">Dipercaya oleh institusi nasional</p>
+                <ul className="mt-4 space-y-3 text-sm leading-7 text-paper/88 sm:text-base">
+                  {heroPartners.map((partner) => (
+                    <li key={partner} className="flex items-start gap-3">
+                      <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-mint" />
+                      <span>{partner}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

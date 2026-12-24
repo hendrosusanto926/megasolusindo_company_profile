@@ -3,6 +3,7 @@ import { Mail, MapPin, MessageCircle } from 'lucide-react';
 
 import { containerClass } from '@/components/styles';
 import { site } from '@/data/site';
+import { formatWhatsAppNumber } from '@/lib/utils';
 
 export function SiteFooter() {
   const footerPrimaryClass =
@@ -12,6 +13,7 @@ export function SiteFooter() {
     'inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold text-paper transition hover:border-mint/35 hover:bg-white/15';
   const whatsappNumber = site.phone.replace(/\D/g, '').replace(/^0/, '62');
   const whatsappHref = `https://wa.me/${whatsappNumber}`;
+  const whatsappDisplay = formatWhatsAppNumber(site.phone);
 
   return (
     <footer id="kontak" className="relative overflow-hidden border-t border-white/10 bg-ink text-paper">
@@ -76,7 +78,7 @@ export function SiteFooter() {
               <li className="flex items-start gap-3">
                 <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#25D366]" />
                 <a href={whatsappHref} className="transition hover:text-mint">
-                  {site.phone}
+                  {whatsappDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-3">

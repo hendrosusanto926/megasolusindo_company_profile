@@ -6,6 +6,7 @@ import {
   VisionMissionSection,
   WhyChooseUsSection
 } from '@/components/sections';
+import { HomePartnerLogosSection } from '@/components/home-partner-logos';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 
@@ -15,6 +16,7 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <HeroSection />
+        <HomePartnerLogosSection />
         <AboutSection />
         <ServicesSection />
         <WhyChooseUsSection />

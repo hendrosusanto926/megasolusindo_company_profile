@@ -23,9 +23,9 @@ export function AboutSection() {
       <div className={containerClass}>
         <Reveal>
           <SectionHeading
-            eyebrow="01 / ABOUT THE COMPANY"
-            title="Connecting Infrastructure. Empowering Progress."
-            description="Konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT menjadi fokus utama layanan MEGASOLUSINDO."
+            eyebrow="TENTANG PERUSAHAAN"
+            title="MEGASOLUSINDO"
+            description="PT. Mitra Sukses Gemilang Solusi Indonesia bergerak di bidang jasa konstruksi bangunan, telekomunikasi, dan maintenance jaringan fiber optik."
             className="max-w-4xl"
             eyebrowClassName="text-sm tracking-[0.4em] sm:text-base lg:text-lg"
           />
@@ -64,10 +64,12 @@ export function AboutSection() {
             </div>
 
             <div className="rounded-[1.5rem] border border-mint/35 bg-mint/12 p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-forest/70">Core proposition</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-forest/70">Hormat Kami</p>
               <p className="mt-3 text-sm leading-7 text-charcoal sm:text-base">
-                MEGASOLUSINDO menempatkan kualitas, profesionalisme, dan ketepatan waktu sebagai standar utama dalam setiap tahapan pekerjaan, baik untuk konstruksi bangunan maupun infrastruktur telekomunikasi.
+                Semoga MEGASOLUSINDO selalu dapat memberikan pelayanan dan kualitas terbaik di setiap project yang dikerjakan demi terjalin kerja sama yang baik dengan
+                mitra mitra strategis kami.
               </p>
+              <p className="mt-4 font-display text-xl text-charcoal">PT. MEGASOLUSINDO</p>
             </div>
           </Reveal>
 

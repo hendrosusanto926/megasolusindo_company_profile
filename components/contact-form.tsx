@@ -6,7 +6,7 @@ import type { FormEvent, ReactNode } from 'react';
 
 import { buttonPrimaryClass, buttonSecondaryClass } from '@/components/styles';
 import { site } from '@/data/site';
-import { cn } from '@/lib/utils';
+import { cn, formatWhatsAppNumber } from '@/lib/utils';
 
 type FormState = {
   name: string;
@@ -51,6 +51,7 @@ export function ContactForm() {
   const [errors, setErrors] = useState<ErrorState>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
+  const whatsappDisplay = formatWhatsAppNumber(site.phone);
 
   const mailtoHref = useMemo(() => {
     const subject = encodeURIComponent(`${form.subject} - ${form.company || form.name || site.brand}`);
@@ -193,7 +194,7 @@ export function ContactForm() {
       </div>
 
       <p className="text-xs leading-6 text-muted">
-        Respons cepat via {site.email} atau WhatsApp {site.phone}. Jika formulir gagal, tombol email langsung membuka klien email dengan pesan yang sudah terisi.
+        Respons cepat via {site.email} atau WhatsApp {whatsappDisplay}. Jika formulir gagal, tombol email langsung membuka klien email dengan pesan yang sudah terisi.
       </p>
 
       <div aria-live="polite" className="min-h-6 text-sm font-medium">
