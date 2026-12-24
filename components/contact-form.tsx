@@ -193,7 +193,7 @@ export function ContactForm() {
       </div>
 
       <p className="text-xs leading-6 text-muted">
-        Respons cepat via {site.email} atau {site.phone}. Jika formulir gagal, tombol email langsung membuka klien email dengan pesan yang sudah terisi.
+        Respons cepat via {site.email} atau WhatsApp {site.phone}. Jika formulir gagal, tombol email langsung membuka klien email dengan pesan yang sudah terisi.
       </p>
 
       <div aria-live="polite" className="min-h-6 text-sm font-medium">

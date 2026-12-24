@@ -129,7 +129,7 @@ export const site = {
   shortDescription:
     'Perusahaan jasa konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT di Bandar Lampung yang berfokus pada survei, perencanaan, implementasi, instalasi, dan commissioning.',
   email: 'admin@megasolusindo.co.id',
-  phone: '(0721) 5611 392',
+  phone: '081228738935',
   established: '5 Juli 2017',
   navigation: [
     { label: 'Beranda', href: '#beranda' },
@@ -264,7 +264,7 @@ export const site = {
   addresses: [
     {
       label: 'Lokasi kantor',
-      value: 'Komplek Ruko Alzaitun No. 2, Kecamatan Tanjung Seneng, Kota Bandar Lampung'
+      value: 'Jl. Letjen Ryacudu, No. 44, Lingkungan 1, Kelurahan Way Dadi, Kec. Sukarame, Kota Bandar Lampung, Provinsi Lampung'
     }
   ],
   projects: [

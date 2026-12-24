@@ -1,15 +1,17 @@
 import Link from 'next/link';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, MessageCircle } from 'lucide-react';
 
 import { containerClass } from '@/components/styles';
 import { site } from '@/data/site';
 
 export function SiteFooter() {
   const footerPrimaryClass =
-    'inline-flex items-center justify-center gap-2 rounded-full bg-mint px-5 py-3 text-sm font-semibold text-paper transition hover:bg-corporate';
+    'inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1ebd5b]';
 
   const footerSecondaryClass =
     'inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold text-paper transition hover:border-mint/35 hover:bg-white/15';
+  const whatsappNumber = site.phone.replace(/\D/g, '').replace(/^0/, '62');
+  const whatsappHref = `https://wa.me/${whatsappNumber}`;
 
   return (
     <footer id="kontak" className="relative overflow-hidden border-t border-white/10 bg-ink text-paper">
@@ -27,8 +29,9 @@ export function SiteFooter() {
             </Link>
             <p className="max-w-md text-sm leading-7 text-paper/72">{site.shortDescription}</p>
             <div className="flex flex-wrap gap-3">
-              <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} className={footerPrimaryClass}>
-                Telepon Sekarang
+              <a href={whatsappHref} className={footerPrimaryClass}>
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp Sekarang
               </a>
               <a href={`mailto:${site.email}`} className={footerSecondaryClass}>
                 Email Langsung
@@ -71,8 +74,8 @@ export function SiteFooter() {
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
-                <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} className="transition hover:text-mint">
+                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#25D366]" />
+                <a href={whatsappHref} className="transition hover:text-mint">
                   {site.phone}
                 </a>
               </li>
