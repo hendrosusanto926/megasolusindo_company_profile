@@ -50,11 +50,6 @@ export const site = {
     { label: 'Perusahaan', href: '#perusahaan' },
     { label: 'Kontak', href: '#kontak' }
   ],
-  heroFacts: [
-    { label: 'Didirikan', value: '2017' },
-    { label: 'Basis', value: 'Bandar Lampung' },
-    { label: 'Fokus', value: 'Konstruksi bangunan, jaringan, dan IT' }
-  ],
   aboutParagraphs: [
     'PT. Mitra Sukses Gemilang Solusi Indonesia (MEGASOLUSINDO) adalah perusahaan swasta yang bergerak di bidang jasa konstruksi bangunan dan infrastruktur telekomunikasi, serta berdiri pada 5 Juli 2017 di Bandar Lampung.',
     'Perusahaan ini didukung tenaga ahli berpengalaman dalam pekerjaan bangunan, jaringan telekomunikasi, dan pengadaan perangkat IT, dengan cakupan pekerjaan mulai dari instalasi hingga commissioning.',

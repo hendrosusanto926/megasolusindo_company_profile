@@ -91,15 +91,6 @@ export function HeroSection() {
             </a>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="mt-10 grid gap-4 sm:grid-cols-3">
-            {site.heroFacts.map((fact) => (
-              <div key={fact.label} className="rounded-[1.4rem] border border-white/10 bg-white/[0.05] p-5 backdrop-blur-sm">
-                <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-paper/56">{fact.label}</dt>
-                <dd className="mt-3 font-display text-2xl text-paper">{fact.value}</dd>
-              </div>
-            ))}
-          </motion.div>
-
           <motion.div variants={itemVariants} className="mt-8 flex flex-wrap gap-3 text-sm text-paper/72">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2">
               <Layers3 className="h-4 w-4 text-mint" />
