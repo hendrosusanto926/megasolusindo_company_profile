@@ -193,12 +193,12 @@ export function HeroSection() {
                 </p>
               </div>
 
-              <div className="max-w-xl rounded-[1.45rem] border border-white/12 bg-white/[0.08] p-5 text-paper shadow-[0_22px_60px_rgba(0,0,0,0.16)] backdrop-blur-md lg:ml-auto">
-                <p className="text-[0.66rem] font-semibold uppercase tracking-[0.34em] text-mint/80">Dipercaya oleh institusi nasional</p>
-                <ul className="mt-4 space-y-3 text-sm leading-7 text-paper/88 sm:text-base">
+              <div className="max-w-xl rounded-[1.45rem] border border-white/14 bg-[#172b4d] p-6 text-paper shadow-[0_22px_60px_rgba(0,0,0,0.28)] lg:ml-auto">
+                <p className="text-[0.66rem] font-semibold uppercase tracking-[0.34em] text-[#f28c28]">Dipercaya oleh institusi nasional</p>
+                <ul className="mt-4 space-y-3 text-sm leading-7 text-paper sm:text-base">
                   {heroPartners.map((partner) => (
                     <li key={partner} className="flex items-start gap-3">
-                      <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-mint" />
+                      <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#f28c28]" />
                       <span>{partner}</span>
                     </li>
                   ))}

@@ -31,7 +31,7 @@ export function AboutSection() {
           />
         </Reveal>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-start">
           <Reveal className="order-2 space-y-6 lg:order-1">
             {site.aboutParagraphs.map((paragraph) => (
               <p key={paragraph} className="text-base leading-8 text-muted sm:text-lg">
@@ -73,7 +73,7 @@ export function AboutSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="order-1 lg:order-2">
+          <Reveal delay={0.08} className="order-1 lg:order-2 lg:-mt-8">
             <div className="relative overflow-hidden rounded-[2.25rem] border border-line bg-ink shadow-soft">
               <div className="relative aspect-[4/5] min-h-[620px] w-full">
                 <Image src={aboutVisual} alt="Ilustrasi arsitektur modern dan infrastruktur digital" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
