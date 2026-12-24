@@ -1,0 +1,308 @@
+export type Service = {
+  number: string;
+  label: string;
+  title: string;
+  description: string;
+  bullets: string[];
+  note: string;
+  image: string;
+  alt: string;
+};
+
+export type Project = {
+  index: number;
+  title: string;
+  owner: string;
+  contractNumber: string;
+  period: string;
+  location: string;
+  image: string;
+  alt: string;
+};
+
+export type LeadershipMember = {
+  name: string;
+  role: string;
+  bio: string;
+};
+
+export type OrganizationGroup = {
+  title: string;
+  roles: string[];
+};
+
+export const site = {
+  name: 'PT. Mitra Sukses Gemilang Solusi Indonesia',
+  brand: 'MEGASOLUSINDO',
+  tagline: 'ENGINEERING, CONSTRUCTION & INFRASTRUCTURE SOLUTIONS',
+  shortDescription:
+    'Perusahaan jasa konstruksi bangunan, infrastruktur telekomunikasi, dan pengadaan perangkat IT di Bandar Lampung yang berfokus pada survei, perencanaan, implementasi, instalasi, dan commissioning.',
+  email: 'megasolusindo.int@gmail.com',
+  phone: '(0721) 5611 392',
+  city: 'Bandar Lampung, Indonesia',
+  established: '5 Juli 2017',
+  headquarters: 'Bandar Lampung, Indonesia',
+  navigation: [
+    { label: 'Beranda', href: '#beranda' },
+    { label: 'Tentang Kami', href: '#tentang-kami' },
+    { label: 'Layanan', href: '#layanan' },
+    { label: 'Proyek', href: '#proyek' },
+    { label: 'Perusahaan', href: '#perusahaan' },
+    { label: 'Kontak', href: '#kontak' }
+  ],
+  heroFacts: [
+    { label: 'Didirikan', value: '2017' },
+    { label: 'Basis', value: 'Bandar Lampung' },
+    { label: 'Fokus', value: 'Konstruksi bangunan, jaringan, dan IT' }
+  ],
+  aboutParagraphs: [
+    'PT. Mitra Sukses Gemilang Solusi Indonesia (MEGASOLUSINDO) adalah perusahaan swasta yang bergerak di bidang jasa konstruksi bangunan dan infrastruktur telekomunikasi, serta berdiri pada 5 Juli 2017 di Bandar Lampung.',
+    'Perusahaan ini didukung tenaga ahli berpengalaman dalam pekerjaan bangunan, jaringan telekomunikasi, dan pengadaan perangkat IT, dengan cakupan pekerjaan mulai dari instalasi hingga commissioning.',
+    'MEGASOLUSINDO menjalankan pekerjaan secara terstruktur melalui survei, perencanaan, dan implementasi untuk menjaga kualitas hasil kerja serta ketepatan waktu penyelesaian.'
+  ],
+  aboutHighlights: [
+    'Konstruksi bangunan dan infrastruktur',
+    'Instalasi hingga commissioning',
+    'Survei, perencanaan, dan implementasi',
+    'Time plan yang terstruktur',
+    'Tenaga ahli berpengalaman'
+  ],
+  services: [
+    {
+      number: '01',
+      label: 'Building Construction',
+      title: 'Konstruksi Bangunan',
+      description:
+        'Kapabilitas tambahan untuk mendukung pekerjaan bangunan dan konstruksi sipil yang membutuhkan koordinasi lapangan yang rapi, eksekusi terukur, dan ketepatan waktu.',
+      bullets: ['Pekerjaan bangunan', 'Renovasi dan finishing', 'Koordinasi lapangan', 'Serah terima proyek'],
+      note: 'Mendukung pekerjaan konstruksi bangunan, renovasi, dan finishing.',
+      image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi pekerjaan konstruksi bangunan dengan struktur gedung dan aktivitas lapangan'
+    },
+    {
+      number: '02',
+      label: 'Fiber Optic Infrastructure',
+      title: 'Konstruksi Fiber Optic',
+      description:
+        'Kapabilitas inti untuk pembangunan jaringan telekomunikasi yang membutuhkan presisi teknis, disiplin eksekusi, dan koordinasi lapangan yang rapi.',
+      bullets: ['Outside Plant (OSP)', 'ODC Construction', 'Fiber Optic Termination', 'PSB', 'Managed Services'],
+      note:
+        'Layanan ini mencakup konstruksi OSP, pembangunan ODC, terminasi fiber optic, PSB, dan managed service.',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi infrastruktur digital dan perangkat telekomunikasi berlapis cahaya hijau'
+    },
+    {
+      number: '03',
+      label: 'IT Equipment & Network Procurement',
+      title: 'Pengadaan Perangkat IT dan Jaringan',
+      description:
+        'Layanan pengadaan yang mendukung kebutuhan perangkat IT dan jaringan untuk kebutuhan proyek skala enterprise.',
+      bullets: ['IT equipment procurement', 'Network equipment procurement', 'Supplier services'],
+      note: 'Pengadaan peralatan IT dan jaringan untuk kebutuhan proyek dan operasional.',
+      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi tim teknis dan perangkat jaringan untuk pengadaan infrastruktur IT'
+    }
+  ],
+  whyPartnerWithUs: [
+    {
+      number: '01',
+      title: 'Experienced Professionals',
+      description: 'Didukung tenaga teknis yang berpengalaman dalam konstruksi bangunan, jaringan telekomunikasi, dan infrastruktur pendukung.'
+    },
+    {
+      number: '02',
+      title: 'Structured Execution',
+      description: 'Survey, planning, dan implementasi dijalankan mengikuti time plan yang telah ditetapkan untuk setiap jenis proyek.'
+    },
+    {
+      number: '03',
+      title: 'Quality Commitment',
+      description: 'Kualitas menjadi fokus utama dalam setiap tahap pekerjaan dan serah terima hasil.'
+    },
+    {
+      number: '04',
+      title: 'Collaborative Partnership',
+      description: 'Membangun hubungan kerja yang efektif dengan client, owner proyek, dan partner di sektor konstruksi maupun telekomunikasi.'
+    },
+    {
+      number: '05',
+      title: 'Continuous Innovation',
+      description: 'Mengikuti perkembangan teknologi dan meningkatkan kemampuan sumber daya manusia secara berkelanjutan agar layanan tetap relevan.'
+    }
+  ],
+  vision:
+    'Menjadi mitra yang handal, profesional dan terpercaya dalam pekerjaan konstruksi bangunan, telekomunikasi, dan pengadaan infrastruktur dengan senantiasa mengedepankan kualitas serta teknologi terkini.',
+  missions: [
+    'Menghasilkan pekerjaan dan produk yang berkualitas.',
+    'Mengembangkan inovasi teknologi di bidang konstruksi dan jaringan.',
+    'Meningkatkan kemampuan SDM secara berkesinambungan.'
+  ],
+  leadership: [
+    {
+      name: 'Sunardo',
+      role: 'Direktur Utama',
+      bio: 'Lahir di Kalianda, 11 April 1984. Alumni Universitas Lampung Tahun 2006 Program Studi Teknik Sipil.'
+    },
+    {
+      name: 'Sutami',
+      role: 'Komisaris',
+      bio: 'Lahir di Cirebon, 21 Februari 1978.'
+    },
+    {
+      name: 'Dadang Supriyatna',
+      role: 'Komisaris',
+      bio: 'Lahir di Tanjung Karang, 27 November 1982. Alumni Universitas Lampung Teknik Sipil.'
+    }
+  ] satisfies readonly LeadershipMember[],
+  organizationGroups: [
+    {
+      title: 'Manajemen',
+      roles: ['Direktur', 'Administrasi', 'Manager']
+    },
+    {
+      title: 'Pelaksana Lapangan',
+      roles: ['Engineer', 'Tim Leader', 'Jointer', 'CME']
+    },
+    {
+      title: 'Engineering',
+      roles: ['Engineering', 'Surveyor', 'Drafter']
+    },
+    {
+      title: 'Quality & Support',
+      roles: ['Quality Engineer', 'Quantity Engineer', 'Office Boy']
+    }
+  ] satisfies readonly OrganizationGroup[],
+  legalInfo: {
+    nib: '9120004713015',
+    registrationDate: '31 Juli 2019',
+    validity: 'Seumur Hidup',
+    issuingInstitution: 'Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu'
+  },
+  addresses: [
+    {
+      label: 'Alamat kantor',
+      value: 'Komplek Ruko Alzaitun No. 2, Kecamatan Tanjung Seneng, Kota Bandar Lampung'
+    },
+    {
+      label: 'Alamat administrasi',
+      value: 'Jl. Nusantara VIII No. 3, Labuhan Ratu, Bandar Lampung 35142'
+    }
+  ],
+  contactLead:
+    'Memiliki kebutuhan proyek konstruksi bangunan, jaringan telekomunikasi, atau pengadaan infrastruktur IT? Mari diskusikan bagaimana MEGASOLUSINDO dapat menjadi mitra Anda.',
+  projects: [
+    {
+      index: 1,
+      title: 'Turnkey Project of GPON FTTH Network',
+      owner: 'PT. FiberHome Technologies Indonesia',
+      contractNumber: 'FH-ID-TA-CPE-030-OS',
+      period: 'FEB-APR 2021',
+      location: 'Semarang-Jawa Tengah',
+      image: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi pekerjaan jaringan telekomunikasi dan koordinasi proyek'
+    },
+    {
+      index: 2,
+      title: 'Penambahan Daya PLN pada Rest Area KM 116',
+      owner: 'PT. PERUSAHAAN PERSEROAN (PERSERO) PT. HUTAMA KARYA',
+      contractNumber: 'SPK : BAKTER/YS.SPK.UJL.RA.03/IV/2021',
+      period: 'Periode 17 April s/d 23 April 2021',
+      location: 'Jalan Tol Bakauheni-Terbanggi Besar, Provinsi Lampung',
+      image: 'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi pekerjaan infrastruktur kelistrikan pada area rest area'
+    },
+    {
+      index: 3,
+      title: 'Pengadaan BHP Praktikum Teknik Sistem Energi',
+      owner: 'Institut Teknologi Itera',
+      contractNumber: 'No.1836/IT9.PP/BR/Spe/2019',
+      period: '3 Desember s/d 9 Desember 2019',
+      location: 'Institut Teknologi Itera',
+      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi pengadaan perangkat teknis dan koordinasi kerja'
+    },
+    {
+      index: 4,
+      title: 'Program Kampung Digital Pulau Tegal',
+      owner: 'PT. Bukit Asam , Tbk',
+      contractNumber: 'BA/25500/KU.02.01/X/2022',
+      period: '23 Juli - 27 September 2022',
+      location: 'PULAU TEGAL, DESA GEBANG KECAMATAN TELUK PANDAN KABUPATEN PESAWARAN PROVINSI LAMPUNG',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi jaringan digital dan infrastruktur telekomunikasi'
+    },
+    {
+      index: 5,
+      title: 'Installasi jaringan LAN dan CCTV lokasi kantor pembibitan dan K3LPLS di PT Bukit Asam Tbk',
+      owner: 'PT. Bukit Asam , Tbk',
+      contractNumber: 'SPPH.NO642/EKS-1465/LG.02.02/XII/2022',
+      period: 'Periode 25 Januari 2023 s.d 9 Februari 2023',
+      location: 'PT. Bukit Asam, Pelabuhan Tarahan',
+      image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi instalasi jaringan LAN dan sistem CCTV'
+    },
+    {
+      index: 6,
+      title:
+        'Jasa Pelaksana Installasi jaringan kabel Feeder dan distribusi di Area Kawasan super block Lampung city mall',
+      owner: 'PT. Fasilitas Telekom Nusantara',
+      contractNumber: 'PA.FTN-L00032',
+      period: 'Periode 7 januari 2022 sampai dengan 7 Maret 2022',
+      location: 'Lampung City Mall Bandar lampung',
+      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi jaringan kabel feeder pada area super block dan pusat perbelanjaan'
+    },
+    {
+      index: 7,
+      title: 'NODE-B 1 LOKASI WITEL LAMPUNG',
+      owner: 'PT. Pacific Mora Tama',
+      contractNumber: ': 11797/HK.820/TA-370000/07-2021, Tanggal 21 Juli 2021',
+      period: 'Periode 7 Februari 2021 s.d 10 Juli 2022',
+      location: 'Propinsi Lampung',
+      image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi tim perencanaan dan pengelolaan proyek jaringan'
+    },
+    {
+      index: 8,
+      title: 'FTTH Telkom akses',
+      owner: 'PT.FiberHome Technologies Indonesia',
+      contractNumber: 'BAST/05454/HK-800/TA-400501/10-2021',
+      period: 'Periode Oktober 2021 s.d 7 Juni 2022',
+      location: 'Semarang - Jawa Tengah',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi perangkat dan infrastruktur jaringan FTTH'
+    },
+    {
+      index: 9,
+      title: 'Pengadaan Pembangunan Jaringan FTTH 2022 ICON+ Paket 3 RSBS',
+      owner: 'PT. CHINA COMSERVICE INDONESIA (CCSI)',
+      contractNumber: '202301050007',
+      period: 'Periode 4 Mei 2022 s.d 10 Oktober 2022',
+      location: 'Bengkulu',
+      image: 'https://images.unsplash.com/photo-1517363898874-73752b7f1b94?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi pembangunan jaringan fiber optic dan perangkat telekomunikasi'
+    },
+    {
+      index: 10,
+      title: 'PT1 Migration and PSB',
+      owner: 'PT.FiberHome Technologies Indonesia',
+      contractNumber: 'NTP-MSGSI-2020060901',
+      period: '3 Februari 2020 s.d 7 Januari 2021',
+      location: 'Witel Lampung',
+      image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi ruang kerja profesional dan koordinasi migrasi jaringan'
+    },
+    {
+      index: 11,
+      title: 'Mesin Acces Control Door ( Finger Print, Include Electrik lock - software Installation & Training User )',
+      owner: 'PT.Bukit Asam',
+      contractNumber: 'No. SPPH 3130/EKS-1465/LG.02.02/XII/2023',
+      period: 'Februari 2023',
+      location: 'PT.Bukit Asam, Tarahan',
+      image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1800&q=80',
+      alt: 'Ilustrasi sistem access control door dengan teknologi keamanan pintu'
+    }
+  ] satisfies readonly Project[]
+} as const;
+
+export type SiteProject = (typeof site.projects)[number];
