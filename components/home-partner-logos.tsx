@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { containerClass } from '@/components/styles';
-import { site, type Client } from '@/data/site';
+import { site, type SiteClient } from '@/data/site';
 import { cn } from '@/lib/utils';
 
 const strategicPartnerNames = [
@@ -19,7 +19,7 @@ const logoNames = [...strategicPartnerNames, ...clientNames] as const;
 function pickClients(names: readonly string[]) {
   return names
     .map((fullName) => site.clients.find((client) => client.fullName === fullName))
-    .filter((client): client is Client => Boolean(client));
+    .filter((client): client is SiteClient => Boolean(client));
 }
 
 const partnerLogos = pickClients(logoNames);
@@ -51,7 +51,7 @@ export function HomePartnerLogosSection() {
   );
 }
 
-function LogoTile({ client }: { client: Client }) {
+function LogoTile({ client }: { client: SiteClient }) {
   return (
     <div className="group rounded-[1.35rem] border border-line bg-white p-4 shadow-[0_12px_30px_rgba(23,43,77,0.05)] transition hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(23,43,77,0.08)]">
       <div className="relative flex h-24 items-center justify-center overflow-hidden rounded-[1rem] bg-surface sm:h-28">
